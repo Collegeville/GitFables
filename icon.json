@@ -1,0 +1,13 @@
+{
+  "color": "#3f5f8a",
+  "accent": "#f97316",
+  "out": "icons",
+  "alt": "GitFables icon: three commits branching, a cream commit on the left joined to a cream commit on the right and an orange commit above",
+  "symbol": [
+    {"rect": [0.26, 0.60, 0.48, 0.07], "fill": "paper"},
+    {"poly": [[0.27, 0.60], [0.33, 0.66], [0.70, 0.31], [0.64, 0.25]], "fill": "paper"},
+    {"circle": [0.26, 0.635, 0.12], "fill": "paper"},
+    {"circle": [0.74, 0.635, 0.12], "fill": "paper"},
+    {"circle": [0.68, 0.28, 0.12], "fill": "accent"}
+  ]
+}
