@@ -21,11 +21,12 @@ const { TEMPLATES: ALL } = require('./templates.js');
 const { check } = require('./check.js');
 
 const SEED = 'gitfables-v1';
-// The first daily puzzle. Once the game is live, never change it. A launch day after a Monday
-// works too: the first week is planned from its Monday and the days before launch are dropped.
-const LAUNCH_DAY = '2026-12-14';
-const FIRST_MONDAY = '2026-12-14';
-const WEEKS = 13;
+// The game went live on Wednesday 2026-12-09 (Mike's choice); never change it. The first week is
+// planned from its Monday, and its Monday and Tuesday puzzles are dropped, so launch week runs
+// Wednesday to Sunday and the thirteen full weeks after it start on Monday 2026-12-14.
+const LAUNCH_DAY = '2026-12-09';
+const FIRST_MONDAY = '2026-12-07';
+const WEEKS = 14;
 const REPEAT_AFTER_WEEKS = 2;
 const WEEK_LEVELS = [1, 1, 2, 2, 3, 3];
 const UNLIMITED_PER_TEMPLATE = 5; // and one of each capstone

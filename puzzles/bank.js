@@ -3,498 +3,10 @@ window.GITFABLES_BANK = {
  "game": "GitFables",
  "seed": "gitfables-v1",
  "generator": "build-bank.js v1",
- "firstDay": "2026-12-14",
+ "firstDay": "2026-12-09",
  "daily": [
   {
    "id": "gf-d-0001",
-   "template": "commit-moves",
-   "concept": "pointers",
-   "level": 1,
-   "title": "A new commit",
-   "kind": "graph",
-   "prompt": "You are on main. Which picture shows the history after this commit?",
-   "commands": [
-    "git commit -m \"D\""
-   ],
-   "before": {
-    "nodes": [
-     {
-      "id": "A",
-      "x": 0,
-      "y": 0
-     },
-     {
-      "id": "B",
-      "x": 1,
-      "y": 0
-     },
-     {
-      "id": "C",
-      "x": 2,
-      "y": 0
-     }
-    ],
-    "edges": [
-     [
-      "A",
-      "B"
-     ],
-     [
-      "B",
-      "C"
-     ]
-    ],
-    "tags": [
-     {
-      "text": "main",
-      "at": "C",
-      "head": true
-     }
-    ]
-   },
-   "beforeText": "A first, B after A, C after B; main at C; HEAD on main",
-   "choices": [
-    "A first, B after A, C after B, D after C; main at D; HEAD on main",
-    "A first, B after A, C after B, D after C; main at C; HEAD on main",
-    "A first, B after A, D after B; main at D; HEAD on main",
-    "A first, B after A, C after B, D after C; main at D; HEAD detached at C"
-   ],
-   "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": false
-      },
-      {
-       "text": "HEAD",
-       "at": "C",
-       "head": true
-      }
-     ]
-    }
-   ],
-   "answer": 0,
-   "explanation": "A branch is a pointer to one commit. Committing on main makes D, whose parent is C, and moves main (and HEAD with it) forward to D. Choice B comes from thinking a commit leaves the branch where it was. Choice C comes from thinking a new commit replaces the last one. Choice D comes from thinking HEAD stays on the old commit. In GitHub Desktop, git commit is the Commit button under your changes.",
-   "moral": "A commit moves the current branch forward, and only that branch.",
-   "difficultyInputs": {
-    "level": 1,
-    "steps": 1,
-    "size": 3
-   },
-   "difficulty": 3.25,
-   "seed": "w0-0:0",
-   "capstone": false,
-   "date": "2026-12-14",
-   "serial": 1,
-   "puzzleVersion": 1
-  },
-  {
-   "id": "gf-d-0002",
-   "template": "branch-no-switch",
-   "concept": "pointers",
-   "level": 1,
-   "title": "Branch, then commit",
-   "kind": "graph",
-   "prompt": "You are on main. Which picture shows the history after these two commands?",
-   "commands": [
-    "git branch login",
-    "git commit -m \"C\""
-   ],
-   "before": {
-    "nodes": [
-     {
-      "id": "A",
-      "x": 0,
-      "y": 0
-     },
-     {
-      "id": "B",
-      "x": 1,
-      "y": 0
-     }
-    ],
-    "edges": [
-     [
-      "A",
-      "B"
-     ]
-    ],
-    "tags": [
-     {
-      "text": "main",
-      "at": "B",
-      "head": true
-     }
-    ]
-   },
-   "beforeText": "A first, B after A; main at B; HEAD on main",
-   "choices": [
-    "A first, B after A, C after B; main at B, login at C; HEAD on login",
-    "A first, B after A, C after B; main at C, login at B; HEAD on main",
-    "A first, B after A, C after B, A′ first, B′ after A′; main at C, login at B′; HEAD on main",
-    "A first, B after A, C after B; main at C, login at C; HEAD on main"
-   ],
-   "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "B",
-       "head": false
-      },
-      {
-       "text": "login",
-       "at": "C",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "B",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "A′",
-       "x": 1,
-       "y": 1
-      },
-      {
-       "id": "B",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "B′",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "C",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "A′",
-       "B′"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "B′",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "C",
-       "head": false
-      }
-     ]
-    }
-   ],
-   "answer": 1,
-   "explanation": "git branch login makes a new pointer at B, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit C moves main and leaves login behind. Choice A comes from thinking git branch also switches to the new branch. Choice C comes from thinking a branch is a copy of the files. Choice D comes from thinking a new branch moves along with main. In GitHub Desktop, git commit is the Commit button under your changes.",
-   "moral": "A branch is a name for a commit, not a copy of the files.",
-   "difficultyInputs": {
-    "level": 1,
-    "steps": 2,
-    "size": 2
-   },
-   "difficulty": 3.5,
-   "seed": "w0-1:0",
-   "capstone": false,
-   "date": "2026-12-15",
-   "serial": 2,
-   "puzzleVersion": 1
-  },
-  {
-   "id": "gf-d-0003",
    "template": "fast-forward",
    "concept": "merging",
    "level": 2,
@@ -796,12 +308,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w0-2:0",
    "capstone": false,
-   "date": "2026-12-16",
-   "serial": 3,
+   "date": "2026-12-09",
+   "serial": 1,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0004",
+   "id": "gf-d-0002",
    "template": "pull-merge",
    "concept": "remote",
    "level": 2,
@@ -1098,12 +610,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.25,
    "seed": "w0-3:0",
    "capstone": false,
-   "date": "2026-12-17",
-   "serial": 4,
+   "date": "2026-12-10",
+   "serial": 2,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0005",
+   "id": "gf-d-0003",
    "template": "revert",
    "concept": "undoing",
    "level": 3,
@@ -1267,12 +779,12 @@ window.GITFABLES_BANK = {
    "difficulty": 7.5,
    "seed": "w0-5:0",
    "capstone": false,
-   "date": "2026-12-18",
-   "serial": 5,
+   "date": "2026-12-11",
+   "serial": 3,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0006",
+   "id": "gf-d-0004",
    "template": "rebase",
    "concept": "rewriting",
    "level": 3,
@@ -1610,12 +1122,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.75,
    "seed": "w0-4:0",
    "capstone": false,
-   "date": "2026-12-19",
-   "serial": 6,
+   "date": "2026-12-12",
+   "serial": 4,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0007",
+   "id": "gf-d-0005",
    "template": "cap-feature",
    "concept": "mixed",
    "level": "capstone",
@@ -1930,12 +1442,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11,
    "seed": "w0-cap:0",
    "capstone": true,
-   "date": "2026-12-20",
-   "serial": 7,
+   "date": "2026-12-13",
+   "serial": 5,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0008",
+   "id": "gf-d-0006",
    "template": "switch-c",
    "concept": "pointers",
    "level": 1,
@@ -2208,12 +1720,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.5,
    "seed": "w1-0:0",
    "capstone": false,
-   "date": "2026-12-21",
-   "serial": 8,
+   "date": "2026-12-14",
+   "serial": 6,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0009",
+   "id": "gf-d-0007",
    "template": "diverge",
    "concept": "pointers",
    "level": 1,
@@ -2492,12 +2004,12 @@ window.GITFABLES_BANK = {
    "difficulty": 4,
    "seed": "w1-1:0",
    "capstone": false,
-   "date": "2026-12-22",
-   "serial": 9,
+   "date": "2026-12-15",
+   "serial": 7,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0010",
+   "id": "gf-d-0008",
    "template": "fetch",
    "concept": "remote",
    "level": 2,
@@ -2763,12 +2275,12 @@ window.GITFABLES_BANK = {
    "difficulty": 5.75,
    "seed": "w1-3:1",
    "capstone": false,
-   "date": "2026-12-23",
-   "serial": 10,
+   "date": "2026-12-16",
+   "serial": 8,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0011",
+   "id": "gf-d-0009",
    "template": "three-way",
    "concept": "merging",
    "level": 2,
@@ -3065,12 +2577,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.5,
    "seed": "w1-2:0",
    "capstone": false,
-   "date": "2026-12-24",
-   "serial": 11,
+   "date": "2026-12-17",
+   "serial": 9,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0012",
+   "id": "gf-d-0010",
    "template": "reset-hard",
    "concept": "undoing",
    "level": 3,
@@ -3285,12 +2797,12 @@ window.GITFABLES_BANK = {
    "difficulty": 7.75,
    "seed": "w1-5:0",
    "capstone": false,
-   "date": "2026-12-25",
-   "serial": 12,
+   "date": "2026-12-18",
+   "serial": 10,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0013",
+   "id": "gf-d-0011",
    "template": "rebase-direction",
    "concept": "rewriting",
    "level": 3,
@@ -3628,12 +3140,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.75,
    "seed": "w1-4:0",
    "capstone": false,
-   "date": "2026-12-26",
-   "serial": 13,
+   "date": "2026-12-19",
+   "serial": 11,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0014",
+   "id": "gf-d-0012",
    "template": "cap-rebase-ff",
    "concept": "mixed",
    "level": "capstone",
@@ -3963,12 +3475,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11.5,
    "seed": "w1-cap:0",
    "capstone": true,
-   "date": "2026-12-27",
-   "serial": 14,
+   "date": "2026-12-20",
+   "serial": 12,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0015",
+   "id": "gf-d-0013",
    "template": "switch-old",
    "concept": "pointers",
    "level": 1,
@@ -4240,12 +3752,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.75,
    "seed": "w2-0:0",
    "capstone": false,
-   "date": "2026-12-28",
-   "serial": 15,
+   "date": "2026-12-21",
+   "serial": 13,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0016",
+   "id": "gf-d-0014",
    "template": "contains",
    "concept": "pointers",
    "level": 1,
@@ -4339,12 +3851,12 @@ window.GITFABLES_BANK = {
    "difficulty": 4.5,
    "seed": "w2-1:0",
    "capstone": false,
-   "date": "2026-12-29",
-   "serial": 16,
+   "date": "2026-12-22",
+   "serial": 14,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0017",
+   "id": "gf-d-0015",
    "template": "stash",
    "concept": "undoing",
    "level": 2,
@@ -4399,12 +3911,12 @@ window.GITFABLES_BANK = {
    "difficulty": 5.5,
    "seed": "w2-3:0",
    "capstone": false,
-   "date": "2026-12-30",
-   "serial": 17,
+   "date": "2026-12-23",
+   "serial": 15,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0018",
+   "id": "gf-d-0016",
    "template": "cherry-pick",
    "concept": "rewriting",
    "level": 2,
@@ -4702,12 +4214,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w2-2:0",
    "capstone": false,
-   "date": "2026-12-31",
-   "serial": 18,
+   "date": "2026-12-24",
+   "serial": 16,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0019",
+   "id": "gf-d-0017",
    "template": "detached",
    "concept": "undoing",
    "level": 3,
@@ -4986,12 +4498,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.5,
    "seed": "w2-4:0",
    "capstone": false,
-   "date": "2027-01-01",
-   "serial": 19,
+   "date": "2026-12-25",
+   "serial": 17,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0020",
+   "id": "gf-d-0018",
    "template": "delete-unmerged",
    "concept": "undoing",
    "level": 3,
@@ -5087,12 +4599,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.5,
    "seed": "w2-5:0",
    "capstone": false,
-   "date": "2027-01-02",
-   "serial": 20,
+   "date": "2026-12-26",
+   "serial": 18,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0021",
+   "id": "gf-d-0019",
    "template": "cap-oops-main",
    "concept": "mixed",
    "level": "capstone",
@@ -5307,12 +4819,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11,
    "seed": "w2-cap:0",
    "capstone": true,
-   "date": "2027-01-03",
-   "serial": 21,
+   "date": "2026-12-27",
+   "serial": 19,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0022",
+   "id": "gf-d-0020",
    "template": "commit-moves",
    "concept": "pointers",
    "level": 1,
@@ -5619,12 +5131,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.5,
    "seed": "w3-0:0",
    "capstone": false,
-   "date": "2027-01-04",
-   "serial": 22,
+   "date": "2026-12-28",
+   "serial": 20,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0023",
+   "id": "gf-d-0021",
    "template": "branch-no-switch",
    "concept": "pointers",
    "level": 1,
@@ -5860,12 +5372,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.5,
    "seed": "w3-1:0",
    "capstone": false,
-   "date": "2027-01-05",
-   "serial": 23,
+   "date": "2026-12-29",
+   "serial": 21,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0024",
+   "id": "gf-d-0022",
    "template": "amend",
    "concept": "rewriting",
    "level": 2,
@@ -6064,12 +5576,12 @@ window.GITFABLES_BANK = {
    "difficulty": 5.5,
    "seed": "w3-2:0",
    "capstone": false,
-   "date": "2027-01-06",
-   "serial": 24,
+   "date": "2026-12-30",
+   "serial": 22,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0025",
+   "id": "gf-d-0023",
    "template": "delete-merged",
    "concept": "merging",
    "level": 2,
@@ -6310,12 +5822,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w3-3:0",
    "capstone": false,
-   "date": "2027-01-07",
-   "serial": 25,
+   "date": "2026-12-31",
+   "serial": 23,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0026",
+   "id": "gf-d-0024",
    "template": "revert",
    "concept": "undoing",
    "level": 3,
@@ -6595,12 +6107,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8,
    "seed": "w3-4:0",
    "capstone": false,
-   "date": "2027-01-08",
-   "serial": 26,
+   "date": "2027-01-01",
+   "serial": 24,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0027",
+   "id": "gf-d-0025",
    "template": "rebase",
    "concept": "rewriting",
    "level": 3,
@@ -6880,12 +6392,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.5,
    "seed": "w3-5:0",
    "capstone": false,
-   "date": "2027-01-09",
-   "serial": 27,
+   "date": "2027-01-02",
+   "serial": 25,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0028",
+   "id": "gf-d-0026",
    "template": "cap-pull-rebase",
    "concept": "mixed",
    "level": "capstone",
@@ -7103,12 +6615,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11,
    "seed": "w3-cap:0",
    "capstone": true,
-   "date": "2027-01-10",
-   "serial": 28,
+   "date": "2027-01-03",
+   "serial": 26,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0029",
+   "id": "gf-d-0027",
    "template": "switch-c",
    "concept": "pointers",
    "level": 1,
@@ -7435,12 +6947,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.75,
    "seed": "w4-0:0",
    "capstone": false,
-   "date": "2027-01-11",
-   "serial": 29,
+   "date": "2027-01-04",
+   "serial": 27,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0030",
+   "id": "gf-d-0028",
    "template": "diverge",
    "concept": "pointers",
    "level": 1,
@@ -7645,12 +7157,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.75,
    "seed": "w4-1:0",
    "capstone": false,
-   "date": "2027-01-12",
-   "serial": 30,
+   "date": "2027-01-05",
+   "serial": 28,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0031",
+   "id": "gf-d-0029",
    "template": "fast-forward",
    "concept": "merging",
    "level": 2,
@@ -7970,12 +7482,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w4-2:0",
    "capstone": false,
-   "date": "2027-01-13",
-   "serial": 31,
+   "date": "2027-01-06",
+   "serial": 29,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0032",
+   "id": "gf-d-0030",
    "template": "pull-merge",
    "concept": "remote",
    "level": 2,
@@ -8241,12 +7753,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w4-3:0",
    "capstone": false,
-   "date": "2027-01-14",
-   "serial": 32,
+   "date": "2027-01-07",
+   "serial": 30,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0033",
+   "id": "gf-d-0031",
    "template": "reset-hard",
    "concept": "undoing",
    "level": 3,
@@ -8415,12 +7927,12 @@ window.GITFABLES_BANK = {
    "difficulty": 7.5,
    "seed": "w4-5:0",
    "capstone": false,
-   "date": "2027-01-15",
-   "serial": 33,
+   "date": "2027-01-08",
+   "serial": 31,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0034",
+   "id": "gf-d-0032",
    "template": "rebase-direction",
    "concept": "rewriting",
    "level": 3,
@@ -8700,12 +8212,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.5,
    "seed": "w4-4:0",
    "capstone": false,
-   "date": "2027-01-16",
-   "serial": 34,
+   "date": "2027-01-09",
+   "serial": 32,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0035",
+   "id": "gf-d-0033",
    "template": "cap-feature",
    "concept": "mixed",
    "level": "capstone",
@@ -8937,12 +8449,12 @@ window.GITFABLES_BANK = {
    "difficulty": 10.75,
    "seed": "w4-cap:0",
    "capstone": true,
-   "date": "2027-01-17",
-   "serial": 35,
+   "date": "2027-01-10",
+   "serial": 33,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0036",
+   "id": "gf-d-0034",
    "template": "switch-old",
    "concept": "pointers",
    "level": 1,
@@ -9214,12 +8726,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.75,
    "seed": "w5-0:0",
    "capstone": false,
-   "date": "2027-01-18",
-   "serial": 36,
+   "date": "2027-01-11",
+   "serial": 34,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0037",
+   "id": "gf-d-0035",
    "template": "contains",
    "concept": "pointers",
    "level": 1,
@@ -9304,12 +8816,12 @@ window.GITFABLES_BANK = {
    "difficulty": 4.25,
    "seed": "w5-1:0",
    "capstone": false,
-   "date": "2027-01-19",
-   "serial": 37,
+   "date": "2027-01-12",
+   "serial": 35,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0038",
+   "id": "gf-d-0036",
    "template": "fetch",
    "concept": "remote",
    "level": 2,
@@ -9557,12 +9069,12 @@ window.GITFABLES_BANK = {
    "difficulty": 5.5,
    "seed": "w5-3:1",
    "capstone": false,
-   "date": "2027-01-20",
-   "serial": 38,
+   "date": "2027-01-13",
+   "serial": 36,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0039",
+   "id": "gf-d-0037",
    "template": "three-way",
    "concept": "merging",
    "level": 2,
@@ -9832,12 +9344,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.25,
    "seed": "w5-2:0",
    "capstone": false,
-   "date": "2027-01-21",
-   "serial": 39,
+   "date": "2027-01-14",
+   "serial": 37,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0040",
+   "id": "gf-d-0038",
    "template": "delete-unmerged",
    "concept": "undoing",
    "level": 3,
@@ -9915,12 +9427,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8,
    "seed": "w5-5:0",
    "capstone": false,
-   "date": "2027-01-22",
-   "serial": 40,
+   "date": "2027-01-15",
+   "serial": 38,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0041",
+   "id": "gf-d-0039",
    "template": "detached",
    "concept": "undoing",
    "level": 3,
@@ -10227,12 +9739,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.5,
    "seed": "w5-4:0",
    "capstone": false,
-   "date": "2027-01-23",
-   "serial": 41,
+   "date": "2027-01-16",
+   "serial": 39,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0042",
+   "id": "gf-d-0040",
    "template": "cap-rebase-ff",
    "concept": "mixed",
    "level": "capstone",
@@ -10558,12 +10070,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11.5,
    "seed": "w5-cap:0",
    "capstone": true,
-   "date": "2027-01-24",
-   "serial": 42,
+   "date": "2027-01-17",
+   "serial": 40,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0043",
+   "id": "gf-d-0041",
    "template": "commit-moves",
    "concept": "pointers",
    "level": 1,
@@ -10875,12 +10387,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.5,
    "seed": "w6-0:0",
    "capstone": false,
-   "date": "2027-01-25",
-   "serial": 43,
+   "date": "2027-01-18",
+   "serial": 41,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0044",
+   "id": "gf-d-0042",
    "template": "branch-no-switch",
    "concept": "pointers",
    "level": 1,
@@ -11116,12 +10628,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.5,
    "seed": "w6-1:0",
    "capstone": false,
-   "date": "2027-01-26",
-   "serial": 44,
+   "date": "2027-01-19",
+   "serial": 42,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0045",
+   "id": "gf-d-0043",
    "template": "stash",
    "concept": "undoing",
    "level": 2,
@@ -11181,12 +10693,12 @@ window.GITFABLES_BANK = {
    "difficulty": 5.5,
    "seed": "w6-3:0",
    "capstone": false,
-   "date": "2027-01-27",
-   "serial": 45,
+   "date": "2027-01-20",
+   "serial": 43,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0046",
+   "id": "gf-d-0044",
    "template": "cherry-pick",
    "concept": "rewriting",
    "level": 2,
@@ -11484,12 +10996,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w6-2:0",
    "capstone": false,
-   "date": "2027-01-28",
-   "serial": 46,
+   "date": "2027-01-21",
+   "serial": 44,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0047",
+   "id": "gf-d-0045",
    "template": "revert",
    "concept": "undoing",
    "level": 3,
@@ -11678,12 +11190,12 @@ window.GITFABLES_BANK = {
    "difficulty": 7.5,
    "seed": "w6-5:0",
    "capstone": false,
-   "date": "2027-01-29",
-   "serial": 47,
+   "date": "2027-01-22",
+   "serial": 45,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0048",
+   "id": "gf-d-0046",
    "template": "rebase",
    "concept": "rewriting",
    "level": 3,
@@ -12066,12 +11578,12 @@ window.GITFABLES_BANK = {
    "difficulty": 9,
    "seed": "w6-4:0",
    "capstone": false,
-   "date": "2027-01-30",
-   "serial": 48,
+   "date": "2027-01-23",
+   "serial": 46,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0049",
+   "id": "gf-d-0047",
    "template": "cap-oops-main",
    "concept": "mixed",
    "level": "capstone",
@@ -12359,12 +11871,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11.25,
    "seed": "w6-cap:0",
    "capstone": true,
-   "date": "2027-01-31",
-   "serial": 49,
+   "date": "2027-01-24",
+   "serial": 47,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0050",
+   "id": "gf-d-0048",
    "template": "switch-c",
    "concept": "pointers",
    "level": 1,
@@ -12600,12 +12112,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.5,
    "seed": "w7-0:1",
    "capstone": false,
-   "date": "2027-02-01",
-   "serial": 50,
+   "date": "2027-01-25",
+   "serial": 48,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0051",
+   "id": "gf-d-0049",
    "template": "diverge",
    "concept": "pointers",
    "level": 1,
@@ -12884,12 +12396,12 @@ window.GITFABLES_BANK = {
    "difficulty": 4,
    "seed": "w7-1:0",
    "capstone": false,
-   "date": "2027-02-02",
-   "serial": 51,
+   "date": "2027-01-26",
+   "serial": 49,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0052",
+   "id": "gf-d-0050",
    "template": "amend",
    "concept": "rewriting",
    "level": 2,
@@ -13187,12 +12699,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w7-2:0",
    "capstone": false,
-   "date": "2027-02-03",
-   "serial": 52,
+   "date": "2027-01-27",
+   "serial": 50,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0053",
+   "id": "gf-d-0051",
    "template": "delete-merged",
    "concept": "merging",
    "level": 2,
@@ -13433,12 +12945,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w7-3:0",
    "capstone": false,
-   "date": "2027-02-04",
-   "serial": 53,
+   "date": "2027-01-28",
+   "serial": 51,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0054",
+   "id": "gf-d-0052",
    "template": "reset-hard",
    "concept": "undoing",
    "level": 3,
@@ -13627,12 +13139,12 @@ window.GITFABLES_BANK = {
    "difficulty": 7.5,
    "seed": "w7-4:0",
    "capstone": false,
-   "date": "2027-02-05",
-   "serial": 54,
+   "date": "2027-01-29",
+   "serial": 52,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0055",
+   "id": "gf-d-0053",
    "template": "rebase-direction",
    "concept": "rewriting",
    "level": 3,
@@ -13970,12 +13482,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.75,
    "seed": "w7-5:0",
    "capstone": false,
-   "date": "2027-02-06",
-   "serial": 55,
+   "date": "2027-01-30",
+   "serial": 53,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0056",
+   "id": "gf-d-0054",
    "template": "cap-pull-rebase",
    "concept": "mixed",
    "level": "capstone",
@@ -14296,12 +13808,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11.5,
    "seed": "w7-cap:0",
    "capstone": true,
-   "date": "2027-02-07",
-   "serial": 56,
+   "date": "2027-01-31",
+   "serial": 54,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0057",
+   "id": "gf-d-0055",
    "template": "switch-old",
    "concept": "pointers",
    "level": 1,
@@ -14528,12 +14040,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.5,
    "seed": "w8-0:0",
    "capstone": false,
-   "date": "2027-02-08",
-   "serial": 57,
+   "date": "2027-02-01",
+   "serial": 55,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0058",
+   "id": "gf-d-0056",
    "template": "contains",
    "concept": "pointers",
    "level": 1,
@@ -14627,12 +14139,12 @@ window.GITFABLES_BANK = {
    "difficulty": 4.5,
    "seed": "w8-1:0",
    "capstone": false,
-   "date": "2027-02-09",
-   "serial": 58,
+   "date": "2027-02-02",
+   "serial": 56,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0059",
+   "id": "gf-d-0057",
    "template": "fast-forward",
    "concept": "merging",
    "level": 2,
@@ -14997,12 +14509,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.25,
    "seed": "w8-2:0",
    "capstone": false,
-   "date": "2027-02-10",
-   "serial": 59,
+   "date": "2027-02-03",
+   "serial": 57,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0060",
+   "id": "gf-d-0058",
    "template": "pull-merge",
    "concept": "remote",
    "level": 2,
@@ -15380,12 +14892,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.5,
    "seed": "w8-3:0",
    "capstone": false,
-   "date": "2027-02-11",
-   "serial": 60,
+   "date": "2027-02-04",
+   "serial": 58,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0061",
+   "id": "gf-d-0059",
    "template": "delete-unmerged",
    "concept": "undoing",
    "level": 3,
@@ -15472,12 +14984,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.25,
    "seed": "w8-5:0",
    "capstone": false,
-   "date": "2027-02-12",
-   "serial": 61,
+   "date": "2027-02-05",
+   "serial": 59,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0062",
+   "id": "gf-d-0060",
    "template": "detached",
    "concept": "undoing",
    "level": 3,
@@ -15838,12 +15350,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.75,
    "seed": "w8-4:0",
    "capstone": false,
-   "date": "2027-02-13",
-   "serial": 62,
+   "date": "2027-02-06",
+   "serial": 60,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0063",
+   "id": "gf-d-0061",
    "template": "cap-feature",
    "concept": "mixed",
    "level": "capstone",
@@ -16112,12 +15624,12 @@ window.GITFABLES_BANK = {
    "difficulty": 10.75,
    "seed": "w8-cap:0",
    "capstone": true,
-   "date": "2027-02-14",
-   "serial": 63,
+   "date": "2027-02-07",
+   "serial": 61,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0064",
+   "id": "gf-d-0062",
    "template": "commit-moves",
    "concept": "pointers",
    "level": 1,
@@ -16314,12 +15826,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3,
    "seed": "w9-0:0",
    "capstone": false,
-   "date": "2027-02-15",
-   "serial": 64,
+   "date": "2027-02-08",
+   "serial": 62,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0065",
+   "id": "gf-d-0063",
    "template": "branch-no-switch",
    "concept": "pointers",
    "level": 1,
@@ -16609,12 +16121,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.75,
    "seed": "w9-1:0",
    "capstone": false,
-   "date": "2027-02-16",
-   "serial": 65,
+   "date": "2027-02-09",
+   "serial": 63,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0066",
+   "id": "gf-d-0064",
    "template": "fetch",
    "concept": "remote",
    "level": 2,
@@ -16979,12 +16491,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w9-3:0",
    "capstone": false,
-   "date": "2027-02-17",
-   "serial": 66,
+   "date": "2027-02-10",
+   "serial": 64,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0067",
+   "id": "gf-d-0065",
    "template": "three-way",
    "concept": "merging",
    "level": 2,
@@ -17317,12 +16829,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.75,
    "seed": "w9-2:0",
    "capstone": false,
-   "date": "2027-02-18",
-   "serial": 67,
+   "date": "2027-02-11",
+   "serial": 65,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0068",
+   "id": "gf-d-0066",
    "template": "revert",
    "concept": "undoing",
    "level": 3,
@@ -17577,12 +17089,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8,
    "seed": "w9-5:0",
    "capstone": false,
-   "date": "2027-02-19",
-   "serial": 68,
+   "date": "2027-02-12",
+   "serial": 66,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0069",
+   "id": "gf-d-0067",
    "template": "rebase",
    "concept": "rewriting",
    "level": 3,
@@ -17862,12 +17374,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.5,
    "seed": "w9-4:0",
    "capstone": false,
-   "date": "2027-02-20",
-   "serial": 69,
+   "date": "2027-02-13",
+   "serial": 67,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0070",
+   "id": "gf-d-0068",
    "template": "cap-rebase-ff",
    "concept": "mixed",
    "level": "capstone",
@@ -18197,12 +17709,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11.5,
    "seed": "w9-cap:0",
    "capstone": true,
-   "date": "2027-02-21",
-   "serial": 70,
+   "date": "2027-02-14",
+   "serial": 68,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0071",
+   "id": "gf-d-0069",
    "template": "switch-c",
    "concept": "pointers",
    "level": 1,
@@ -18420,12 +17932,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.25,
    "seed": "w10-0:0",
    "capstone": false,
-   "date": "2027-02-22",
-   "serial": 71,
+   "date": "2027-02-15",
+   "serial": 69,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0072",
+   "id": "gf-d-0070",
    "template": "diverge",
    "concept": "pointers",
    "level": 1,
@@ -18630,12 +18142,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.75,
    "seed": "w10-1:0",
    "capstone": false,
-   "date": "2027-02-23",
-   "serial": 72,
+   "date": "2027-02-16",
+   "serial": 70,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0073",
+   "id": "gf-d-0071",
    "template": "stash",
    "concept": "undoing",
    "level": 2,
@@ -18680,12 +18192,12 @@ window.GITFABLES_BANK = {
    "difficulty": 5.25,
    "seed": "w10-3:0",
    "capstone": false,
-   "date": "2027-02-24",
-   "serial": 73,
+   "date": "2027-02-17",
+   "serial": 71,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0074",
+   "id": "gf-d-0072",
    "template": "cherry-pick",
    "concept": "rewriting",
    "level": 2,
@@ -18983,12 +18495,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6,
    "seed": "w10-2:0",
    "capstone": false,
-   "date": "2027-02-25",
-   "serial": 74,
+   "date": "2027-02-18",
+   "serial": 72,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0075",
+   "id": "gf-d-0073",
    "template": "reset-hard",
    "concept": "undoing",
    "level": 3,
@@ -19223,12 +18735,12 @@ window.GITFABLES_BANK = {
    "difficulty": 7.75,
    "seed": "w10-5:0",
    "capstone": false,
-   "date": "2027-02-26",
-   "serial": 75,
+   "date": "2027-02-19",
+   "serial": 73,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0076",
+   "id": "gf-d-0074",
    "template": "rebase-direction",
    "concept": "rewriting",
    "level": 3,
@@ -19611,12 +19123,12 @@ window.GITFABLES_BANK = {
    "difficulty": 9,
    "seed": "w10-4:0",
    "capstone": false,
-   "date": "2027-02-27",
-   "serial": 76,
+   "date": "2027-02-20",
+   "serial": 74,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0077",
+   "id": "gf-d-0075",
    "template": "cap-oops-main",
    "concept": "mixed",
    "level": "capstone",
@@ -19904,12 +19416,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11.25,
    "seed": "w10-cap:0",
    "capstone": true,
-   "date": "2027-02-28",
-   "serial": 77,
+   "date": "2027-02-21",
+   "serial": 75,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0078",
+   "id": "gf-d-0076",
    "template": "switch-old",
    "concept": "pointers",
    "level": 1,
@@ -20226,12 +19738,12 @@ window.GITFABLES_BANK = {
    "difficulty": 4,
    "seed": "w11-0:0",
    "capstone": false,
-   "date": "2027-03-01",
-   "serial": 78,
+   "date": "2027-02-22",
+   "serial": 76,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0079",
+   "id": "gf-d-0077",
    "template": "contains",
    "concept": "pointers",
    "level": 1,
@@ -20307,12 +19819,12 @@ window.GITFABLES_BANK = {
    "difficulty": 4,
    "seed": "w11-1:0",
    "capstone": false,
-   "date": "2027-03-02",
-   "serial": 79,
+   "date": "2027-02-23",
+   "serial": 77,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0080",
+   "id": "gf-d-0078",
    "template": "amend",
    "concept": "rewriting",
    "level": 2,
@@ -20511,12 +20023,12 @@ window.GITFABLES_BANK = {
    "difficulty": 5.5,
    "seed": "w11-2:0",
    "capstone": false,
-   "date": "2027-03-03",
-   "serial": 80,
+   "date": "2027-02-24",
+   "serial": 78,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0081",
+   "id": "gf-d-0079",
    "template": "delete-merged",
    "concept": "merging",
    "level": 2,
@@ -20829,12 +20341,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.5,
    "seed": "w11-3:0",
    "capstone": false,
-   "date": "2027-03-04",
-   "serial": 81,
+   "date": "2027-02-25",
+   "serial": 79,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0082",
+   "id": "gf-d-0080",
    "template": "delete-unmerged",
    "concept": "undoing",
    "level": 3,
@@ -20912,12 +20424,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8,
    "seed": "w11-5:0",
    "capstone": false,
-   "date": "2027-03-05",
-   "serial": 82,
+   "date": "2027-02-26",
+   "serial": 80,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0083",
+   "id": "gf-d-0081",
    "template": "detached",
    "concept": "undoing",
    "level": 3,
@@ -21197,12 +20709,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.25,
    "seed": "w11-4:0",
    "capstone": false,
-   "date": "2027-03-06",
-   "serial": 83,
+   "date": "2027-02-27",
+   "serial": 81,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0084",
+   "id": "gf-d-0082",
    "template": "cap-pull-rebase",
    "concept": "mixed",
    "level": "capstone",
@@ -21550,12 +21062,12 @@ window.GITFABLES_BANK = {
    "difficulty": 11.5,
    "seed": "w11-cap:0",
    "capstone": true,
-   "date": "2027-03-07",
-   "serial": 84,
+   "date": "2027-02-28",
+   "serial": 82,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0085",
+   "id": "gf-d-0083",
    "template": "commit-moves",
    "concept": "pointers",
    "level": 1,
@@ -21777,12 +21289,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3,
    "seed": "w12-0:1",
    "capstone": false,
-   "date": "2027-03-08",
-   "serial": 85,
+   "date": "2027-03-01",
+   "serial": 83,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0086",
+   "id": "gf-d-0084",
    "template": "branch-no-switch",
    "concept": "pointers",
    "level": 1,
@@ -22072,12 +21584,12 @@ window.GITFABLES_BANK = {
    "difficulty": 3.75,
    "seed": "w12-1:0",
    "capstone": false,
-   "date": "2027-03-09",
-   "serial": 86,
+   "date": "2027-03-02",
+   "serial": 84,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0087",
+   "id": "gf-d-0085",
    "template": "fast-forward",
    "concept": "merging",
    "level": 2,
@@ -22433,12 +21945,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.25,
    "seed": "w12-2:0",
    "capstone": false,
-   "date": "2027-03-10",
-   "serial": 87,
+   "date": "2027-03-03",
+   "serial": 85,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0088",
+   "id": "gf-d-0086",
    "template": "pull-merge",
    "concept": "remote",
    "level": 2,
@@ -22830,12 +22342,12 @@ window.GITFABLES_BANK = {
    "difficulty": 6.75,
    "seed": "w12-3:1",
    "capstone": false,
-   "date": "2027-03-11",
-   "serial": 88,
+   "date": "2027-03-04",
+   "serial": 86,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0089",
+   "id": "gf-d-0087",
    "template": "revert",
    "concept": "undoing",
    "level": 3,
@@ -23070,12 +22582,12 @@ window.GITFABLES_BANK = {
    "difficulty": 7.75,
    "seed": "w12-5:0",
    "capstone": false,
-   "date": "2027-03-12",
-   "serial": 89,
+   "date": "2027-03-05",
+   "serial": 87,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0090",
+   "id": "gf-d-0088",
    "template": "rebase",
    "concept": "rewriting",
    "level": 3,
@@ -23355,12 +22867,12 @@ window.GITFABLES_BANK = {
    "difficulty": 8.5,
    "seed": "w12-4:0",
    "capstone": false,
-   "date": "2027-03-13",
-   "serial": 90,
+   "date": "2027-03-06",
+   "serial": 88,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-d-0091",
+   "id": "gf-d-0089",
    "template": "cap-feature",
    "concept": "mixed",
    "level": "capstone",
@@ -23579,8 +23091,2074 @@ window.GITFABLES_BANK = {
    "difficulty": 10.75,
    "seed": "w12-cap:0",
    "capstone": true,
-   "date": "2027-03-14",
+   "date": "2027-03-07",
+   "serial": 89,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0090",
+   "template": "switch-c",
+   "concept": "pointers",
+   "level": 1,
+   "title": "A new branch to work on",
+   "kind": "graph",
+   "prompt": "You are on main. Which picture shows the history after these commands?",
+   "commands": [
+    "git switch -c docs",
+    "git commit -m \"D\""
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 2,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "C",
+      "head": true
+     }
+    ]
+   },
+   "beforeText": "A first, B after A, C after B; main at C; HEAD on main",
+   "choices": [
+    "A first, B after A, C after B, D after C; main at C, docs at D; HEAD on docs",
+    "A first, B after A, C after B, D after C; main at D, docs at C; HEAD on main",
+    "A first, B after A, C after B, D after C; main at C, docs at D; HEAD on main",
+    "A first, B after A, C after B, D after C′, A′ first, B′ after A′, C′ after B′; main at C, docs at D; HEAD on docs"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": false
+      },
+      {
+       "text": "docs",
+       "at": "D",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "docs",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "docs",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "A′",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "B′",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 5,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 6,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A′",
+       "B′"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B′",
+       "C′"
+      ],
+      [
+       "C′",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": false
+      },
+      {
+       "text": "docs",
+       "at": "D",
+       "head": true
+      }
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "git switch -c docs makes docs at C and puts HEAD on it. The new commit D then move docs forward; main still points at C. Choice B comes from thinking the commits go on main until you push the branch. Choice C comes from thinking HEAD stays on main. Choice D comes from thinking a branch is a copy of the files. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes.",
+   "moral": "The branch HEAD is on is the one that moves.",
+   "difficultyInputs": {
+    "level": 1,
+    "steps": 2,
+    "size": 3
+   },
+   "difficulty": 3.75,
+   "seed": "w13-0:0",
+   "capstone": false,
+   "date": "2027-03-08",
+   "serial": 90,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0091",
+   "template": "diverge",
+   "concept": "pointers",
+   "level": 1,
+   "title": "Two lines of work",
+   "kind": "graph",
+   "prompt": "You are on main. Which picture shows the history after these commands?",
+   "commands": [
+    "git switch -c fix",
+    "git commit -m \"C\"",
+    "git switch main",
+    "git commit -m \"D\""
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "B",
+      "head": true
+     }
+    ]
+   },
+   "beforeText": "A first, B after A; main at B; HEAD on main",
+   "choices": [
+    "A first, B after A, C after B, D after B; main at D, fix at D; HEAD on main",
+    "A first, B after A, D after B; main at D, fix at B; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, fix at C; HEAD on main",
+    "A first, B after A, C after B, D after B; main at D, fix at C; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "fix",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "fix",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "fix",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "fix",
+       "at": "C",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 3,
+   "explanation": "C is made on fix. Switching back to main puts HEAD on main, which still points at B, so D's parent is B and the history splits in two. Choice A comes from thinking the branch follows main. Choice B comes from thinking switching branches throws away the branch's commits. Choice C comes from thinking switching back to main brings the branch's commits along. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
+   "moral": "Switching branches changes where your next commit goes.",
+   "difficultyInputs": {
+    "level": 1,
+    "steps": 3,
+    "size": 2
+   },
+   "difficulty": 4,
+   "seed": "w13-1:0",
+   "capstone": false,
+   "date": "2027-03-09",
    "serial": 91,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0092",
+   "template": "fetch",
+   "concept": "remote",
+   "level": 2,
+   "title": "Fetch",
+   "kind": "graph",
+   "prompt": "A teammate pushed D after your C. You have since committed E. Which picture shows the history after git fetch?",
+   "commands": [
+    "git fetch"
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "E",
+      "x": 3,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "C",
+      "E"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "E",
+      "head": true
+     },
+     {
+      "text": "origin/main",
+      "at": "C",
+      "head": false
+     }
+    ]
+   },
+   "beforeText": "A first, B after A, C after B, E after C; main at E, origin/main at C; HEAD on main",
+   "choices": [
+    "A first, B after A, C after B, D after C, E after C, M after E and D; main at M, origin/main at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E after C; main at E, origin/main at D; HEAD on main",
+    "A first, B after A, C after B, E after C; main at E, origin/main at C; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, origin/main at D; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      },
+      {
+       "id": "M",
+       "x": 5,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "E",
+       "M"
+      ],
+      [
+       "D",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "D",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "git fetch downloads D and moves origin/main, your record of the shared repository, to D. Your own main is untouched, still at E; merging is a separate step. Choice A comes from thinking fetch also merges. Choice C comes from thinking fetch changes nothing you can see. Choice D comes from thinking fetch moves your own main. In GitHub Desktop, git fetch is Fetch origin.",
+   "moral": "Fetch updates origin/main and nothing else.",
+   "difficultyInputs": {
+    "level": 2,
+    "steps": 2,
+    "size": 4
+   },
+   "difficulty": 6,
+   "seed": "w13-3:0",
+   "capstone": false,
+   "date": "2027-03-10",
+   "serial": 92,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0093",
+   "template": "three-way",
+   "concept": "merging",
+   "level": 2,
+   "title": "A real merge",
+   "kind": "graph",
+   "prompt": "You are on main. Which picture shows the history after this merge?",
+   "commands": [
+    "git merge search"
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 2,
+      "y": 1
+     },
+     {
+      "id": "D",
+      "x": 3,
+      "y": 1
+     },
+     {
+      "id": "E",
+      "x": 4,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "C",
+      "D"
+     ],
+     [
+      "B",
+      "E"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "E",
+      "head": true
+     },
+     {
+      "text": "search",
+      "at": "D",
+      "head": false
+     }
+    ]
+   },
+   "beforeText": "A first, B after A, C after B, D after C, E after B; main at E, search at D; HEAD on main",
+   "choices": [
+    "A first, B after A, C after B, D after C, E after B, M after E and D; main at M, search at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E after B, M after E; main at M, search at D; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, search at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E′ after D; main at E′, search at D; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      },
+      {
+       "id": "M",
+       "x": 5,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "E",
+       "M"
+      ],
+      [
+       "D",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      },
+      {
+       "text": "search",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      },
+      {
+       "id": "M",
+       "x": 5,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "E",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      },
+      {
+       "text": "search",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "search",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      },
+      {
+       "id": "E′",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E′",
+       "head": true
+      },
+      {
+       "text": "search",
+       "at": "D",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "Both branches have commits the other lacks (C and D on search, E on main), so git cannot fast-forward. It makes a merge commit M with two parents, E and D, and moves main to it. search stays where it was. Choice B comes from thinking a merge commit has only one parent. Choice C comes from thinking a merge can just fast-forward, dropping main's own commits. Choice D comes from thinking merge and rebase do the same thing. In GitHub Desktop, git merge is Branch > Merge into current branch.",
+   "moral": "A merge commit has two parents and moves only the current branch.",
+   "difficultyInputs": {
+    "level": 2,
+    "steps": 3,
+    "size": 5
+   },
+   "difficulty": 6.75,
+   "seed": "w13-2:0",
+   "capstone": false,
+   "date": "2027-03-11",
+   "serial": 93,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0094",
+   "template": "reset-hard",
+   "concept": "undoing",
+   "level": 3,
+   "title": "Reset",
+   "kind": "graph",
+   "prompt": "You are on main. Which picture shows the history after git reset --hard HEAD~2?",
+   "commands": [
+    "git reset --hard HEAD~2"
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "D",
+      "x": 3,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ],
+     [
+      "C",
+      "D"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "D",
+      "head": true
+     },
+     {
+      "text": "feature",
+      "at": "D",
+      "head": false
+     }
+    ]
+   },
+   "beforeText": "A first, B after A, C after B, D after C; main at D, feature at D; HEAD on main",
+   "choices": [
+    "A first, B after A, C after B, D after C; main at D, feature at D; HEAD detached at B",
+    "A first, B after A, C after B, D after C; main at B, feature at D; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, feature at D; HEAD on main",
+    "A first, B after A, C after B, D after C; main at A, feature at D; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": false
+      },
+      {
+       "text": "feature",
+       "at": "D",
+       "head": false
+      },
+      {
+       "text": "HEAD",
+       "at": "B",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": true
+      },
+      {
+       "text": "feature",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "feature",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "A",
+       "head": true
+      },
+      {
+       "text": "feature",
+       "at": "D",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "HEAD~2 is the commit 2 steps back from HEAD: B. reset --hard moves main there and resets your files. C and D are no longer on main, but feature still points at D, so they show. Choice A comes from thinking reset moves HEAD but not the branch. Choice C comes from thinking reset --hard changes only your files, not the history. Choice D comes from counting HEAD~ one commit too far back.",
+   "moral": "Reset moves the current branch; other branches keep what they point at.",
+   "difficultyInputs": {
+    "level": 3,
+    "steps": 2,
+    "size": 4
+   },
+   "difficulty": 8,
+   "seed": "w13-5:1",
+   "capstone": false,
+   "date": "2027-03-12",
+   "serial": 94,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0095",
+   "template": "rebase-direction",
+   "concept": "rewriting",
+   "level": 3,
+   "title": "Which way does rebase go?",
+   "kind": "graph",
+   "prompt": "You are on main. Which picture shows the history after git rebase tests?",
+   "commands": [
+    "git rebase tests"
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 1
+     },
+     {
+      "id": "C",
+      "x": 2,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "C",
+      "head": true
+     },
+     {
+      "text": "tests",
+      "at": "B",
+      "head": false
+     }
+    ]
+   },
+   "beforeText": "A first, B after A, C after A; main at C, tests at B; HEAD on main",
+   "choices": [
+    "A first, B after A, C after A, M after C and B; main at M, tests at B; HEAD on main",
+    "A first, C after A, B′ after C; main at C, tests at B′; HEAD on main",
+    "A first, B after A, C′ after B; main at C′, tests at B; HEAD on main",
+    "A first, B after A, C after A; main at C, tests at B; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "M",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "M"
+      ],
+      [
+       "B",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      },
+      {
+       "text": "tests",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "B′",
+       "x": 2,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "B′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "tests",
+       "at": "B′",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C′",
+       "head": true
+      },
+      {
+       "text": "tests",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "tests",
+       "at": "B",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 2,
+   "explanation": "Rebase always moves the branch you are on. On main, git rebase tests replays main's own commits, C, on top of tests's tip B, as C′. tests does not move. (Rebasing a shared main like this rewrites history others have.) Choice A comes from thinking rebase is a merge. Choice B comes from thinking rebase moves the other branch onto yours. Choice D comes from thinking rebase changes nothing. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
+   "moral": "Rebase moves the current branch onto the one you name, never the other way.",
+   "difficultyInputs": {
+    "level": 3,
+    "steps": 3,
+    "size": 3
+   },
+   "difficulty": 8.25,
+   "seed": "w13-4:0",
+   "capstone": false,
+   "date": "2027-03-13",
+   "serial": 95,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0096",
+   "template": "cap-rebase-ff",
+   "concept": "mixed",
+   "level": "capstone",
+   "title": "Rebase, then merge",
+   "kind": "graph",
+   "prompt": "You are on feature. Which picture shows the history after these commands?",
+   "commands": [
+    "git rebase main",
+    "git switch main",
+    "git merge feature"
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 1
+     },
+     {
+      "id": "C",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "D",
+      "x": 3,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "A",
+      "C"
+     ],
+     [
+      "C",
+      "D"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "D",
+      "head": false
+     },
+     {
+      "text": "feature",
+      "at": "B",
+      "head": true
+     }
+    ]
+   },
+   "beforeText": "A first, B after A, C after A, D after C; main at D, feature at B; HEAD on feature",
+   "choices": [
+    "A first, B after A, C after A, D after C, M after B and D; main at M, feature at M; HEAD on main",
+    "A first, C after A, D after C, B after D; main at B, feature at B; HEAD on main",
+    "A first, C after A, D after C, B′ after D, M after D and B′; main at M, feature at B′; HEAD on main",
+    "A first, C after A, D after C, B′ after D; main at B′, feature at B′; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "M",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "B",
+       "M"
+      ],
+      [
+       "D",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      },
+      {
+       "text": "feature",
+       "at": "M",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "B"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": true
+      },
+      {
+       "text": "feature",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "B′",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "M",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "B′"
+      ],
+      [
+       "D",
+       "M"
+      ],
+      [
+       "B′",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      },
+      {
+       "text": "feature",
+       "at": "B′",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "B′",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "B′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B′",
+       "head": true
+      },
+      {
+       "text": "feature",
+       "at": "B′",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 3,
+   "explanation": "The rebase copies B onto D as B′. Now main is simply behind feature, so the merge fast-forwards main to B′: one straight line, no merge commit. Choice A comes from thinking rebase is a merge. Choice B comes from thinking rebase moves the original commits rather than copying them. Choice C comes from thinking every merge makes a merge commit. In GitHub Desktop, git rebase is Branch > Rebase current branch; git switch is choosing the branch from the Current branch menu; git merge is Branch > Merge into current branch.",
+   "moral": "Rebase first, and the merge becomes a fast-forward.",
+   "difficultyInputs": {
+    "level": 4,
+    "steps": 5,
+    "size": 4
+   },
+   "difficulty": 11.5,
+   "seed": "w13-cap:0",
+   "capstone": true,
+   "date": "2027-03-14",
+   "serial": 96,
    "puzzleVersion": 1
   }
  ],
@@ -23631,8 +25209,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A; main at B, export at A; HEAD on main",
    "choices": [
     "A first, B after A, C after B; main at C, export at C; HEAD on main",
-    "A first, B after A, C after B; main at C, export at A; HEAD on main",
     "A first, B after A, C after B; main at B, export at A; HEAD on main",
+    "A first, B after A, C after B; main at C, export at A; HEAD on main",
     "A first, C after A; main at C, export at A; HEAD on main"
    ],
    "pictures": [
@@ -23692,7 +25270,7 @@ window.GITFABLES_BANK = {
       {
        "id": "C",
        "x": 2,
-       "y": 0
+       "y": 1
       }
      ],
      "edges": [
@@ -23708,7 +25286,7 @@ window.GITFABLES_BANK = {
      "tags": [
       {
        "text": "main",
-       "at": "C",
+       "at": "B",
        "head": true
       },
       {
@@ -23733,7 +25311,7 @@ window.GITFABLES_BANK = {
       {
        "id": "C",
        "x": 2,
-       "y": 1
+       "y": 0
       }
      ],
      "edges": [
@@ -23749,7 +25327,7 @@ window.GITFABLES_BANK = {
      "tags": [
       {
        "text": "main",
-       "at": "B",
+       "at": "C",
        "head": true
       },
       {
@@ -23792,8 +25370,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "A branch is a pointer to one commit. Committing on main makes C, whose parent is B, and moves main (and HEAD with it) forward to C. export is a different pointer, so it stays at A. Choice A comes from thinking every branch moves forward with a commit. Choice C comes from thinking a commit leaves the branch where it was. Choice D comes from thinking a new commit replaces the last one. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "answer": 2,
+   "explanation": "A branch is a pointer to one commit. Committing on main makes C, whose parent is B, and moves main (and HEAD with it) forward to C. export is a different pointer, so it stays at A. Choice A comes from thinking every branch moves forward with a commit. Choice B comes from thinking a commit leaves the branch where it was. Choice D comes from thinking a new commit replaces the last one. In GitHub Desktop, git commit is the Commit button under your changes.",
    "moral": "A commit moves the current branch forward, and only that branch.",
    "difficultyInputs": {
     "level": 1,
@@ -24124,62 +25702,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B; main at C, login at A; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C; main at D, login at A; HEAD on main",
     "A first, B after A, C after B, D after C; main at C, login at A; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, login at A; HEAD on main",
     "A first, B after A, D after B; main at D, login at A; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, login at A; HEAD detached at C"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "A",
-       "head": false
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -24221,6 +25749,56 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "C",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "A",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
        "head": true
       },
       {
@@ -24327,8 +25905,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "A branch is a pointer to one commit. Committing on main makes D, whose parent is C, and moves main (and HEAD with it) forward to D. login is a different pointer, so it stays at A. Choice B comes from thinking a commit leaves the branch where it was. Choice C comes from thinking a new commit replaces the last one. Choice D comes from thinking HEAD stays on the old commit. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "answer": 1,
+   "explanation": "A branch is a pointer to one commit. Committing on main makes D, whose parent is C, and moves main (and HEAD with it) forward to D. login is a different pointer, so it stays at A. Choice A comes from thinking a commit leaves the branch where it was. Choice C comes from thinking a new commit replaces the last one. Choice D comes from thinking HEAD stays on the old commit. In GitHub Desktop, git commit is the Commit button under your changes.",
    "moral": "A commit moves the current branch forward, and only that branch.",
    "difficultyInputs": {
     "level": 1,
@@ -24909,9 +26487,9 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after C; main at D, fix at B; HEAD on main",
    "choices": [
+    "A first, B after A, C after B, D after C, E after D; main at E, fix at B; HEAD on main",
     "A first, B after A, C after B, D after C, E after D; main at E, fix at E; HEAD on main",
     "A first, B after A, C after B, E after C; main at E, fix at B; HEAD on main",
-    "A first, B after A, C after B, D after C, E after D; main at E, fix at B; HEAD on main",
     "A first, B after A, C after B, D after C, E after D; main at E, fix at B; HEAD detached at D"
    ],
    "pictures": [
@@ -24958,56 +26536,6 @@ window.GITFABLES_BANK = {
       ],
       [
        "D",
-       "E"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
-       "head": true
-      },
-      {
-       "text": "fix",
-       "at": "E",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "E",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
        "E"
       ]
      ],
@@ -25067,6 +26595,56 @@ window.GITFABLES_BANK = {
       ],
       [
        "D",
+       "E"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
+       "head": true
+      },
+      {
+       "text": "fix",
+       "at": "E",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "E",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
        "E"
       ]
      ],
@@ -25148,8 +26726,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "A branch is a pointer to one commit. Committing on main makes E, whose parent is D, and moves main (and HEAD with it) forward to E. fix is a different pointer, so it stays at B. Choice A comes from thinking every branch moves forward with a commit. Choice B comes from thinking a new commit replaces the last one. Choice D comes from thinking HEAD stays on the old commit. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "answer": 0,
+   "explanation": "A branch is a pointer to one commit. Committing on main makes E, whose parent is D, and moves main (and HEAD with it) forward to E. fix is a different pointer, so it stays at B. Choice B comes from thinking every branch moves forward with a commit. Choice C comes from thinking a new commit replaces the last one. Choice D comes from thinking HEAD stays on the old commit. In GitHub Desktop, git commit is the Commit button under your changes.",
    "moral": "A commit moves the current branch forward, and only that branch.",
    "difficultyInputs": {
     "level": 1,
@@ -25682,8 +27260,8 @@ window.GITFABLES_BANK = {
    "choices": [
     "A first, B after A, C after B; main at C, export at C; HEAD on export",
     "A first, B after A, C after B; main at C, export at B; HEAD on main",
-    "A first, B after A, C after B′, A′ first, B′ after A′; main at B, export at C; HEAD on export",
-    "A first, B after A, C after B; main at B, export at C; HEAD on export"
+    "A first, B after A, C after B; main at B, export at C; HEAD on export",
+    "A first, B after A, C after B′, A′ first, B′ after A′; main at B, export at C; HEAD on export"
    ],
    "pictures": [
     {
@@ -25776,6 +27354,47 @@ window.GITFABLES_BANK = {
        "y": 0
       },
       {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": false
+      },
+      {
+       "text": "export",
+       "at": "C",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
        "id": "A′",
        "x": 1,
        "y": 1
@@ -25822,51 +27441,10 @@ window.GITFABLES_BANK = {
        "head": true
       }
      ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "B",
-       "head": false
-      },
-      {
-       "text": "export",
-       "at": "C",
-       "head": true
-      }
-     ]
     }
    ],
-   "answer": 3,
-   "explanation": "git switch -c export makes export at B and puts HEAD on it. The new commit C then move export forward; main still points at B. Choice A comes from thinking main moves with the new commits. Choice B comes from thinking the commits go on main until you push the branch. Choice C comes from thinking a branch is a copy of the files. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes.",
+   "answer": 2,
+   "explanation": "git switch -c export makes export at B and puts HEAD on it. The new commit C then move export forward; main still points at B. Choice A comes from thinking main moves with the new commits. Choice B comes from thinking the commits go on main until you push the branch. Choice D comes from thinking a branch is a copy of the files. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes.",
    "moral": "The branch HEAD is on is the one that moves.",
    "difficultyInputs": {
     "level": 1,
@@ -26187,9 +27765,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A; main at B, cleanup at A; HEAD on main",
    "choices": [
     "A first, B after A, C after A; main at C, cleanup at C; HEAD on cleanup",
-    "A first, B after A, C after A; main at B, cleanup at C; HEAD on cleanup",
     "A first, B after A, C after B; main at B, cleanup at C; HEAD on cleanup",
-    "A first, B after A, C after B; main at C, cleanup at A; HEAD on main"
+    "A first, B after A, C after B; main at C, cleanup at A; HEAD on main",
+    "A first, B after A, C after A; main at B, cleanup at C; HEAD on cleanup"
    ],
    "pictures": [
     {
@@ -26224,47 +27802,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "C",
-       "head": false
-      },
-      {
-       "text": "cleanup",
-       "at": "C",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "A",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "B",
        "head": false
       },
       {
@@ -26355,10 +27892,51 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": false
+      },
+      {
+       "text": "cleanup",
+       "at": "C",
+       "head": true
+      }
+     ]
     }
    ],
-   "answer": 1,
-   "explanation": "git switch cleanup puts HEAD on cleanup, at A. The commit C follows A and moves cleanup; main stays at B, so the history splits. Choice A comes from thinking main moves with the commit too. Choice C comes from thinking switching brings the branch up to date with main first. Choice D comes from thinking the commit always goes on main. In GitHub Desktop, git switch is choosing the branch from the Current branch menu; git commit is the Commit button under your changes.",
+   "answer": 3,
+   "explanation": "git switch cleanup puts HEAD on cleanup, at A. The commit C follows A and moves cleanup; main stays at B, so the history splits. Choice A comes from thinking main moves with the commit too. Choice B comes from thinking switching brings the branch up to date with main first. Choice C comes from thinking the commit always goes on main. In GitHub Desktop, git switch is choosing the branch from the Current branch menu; git commit is the Commit button under your changes.",
    "moral": "A new commit follows whatever commit HEAD is on.",
    "difficultyInputs": {
     "level": 1,
@@ -26421,8 +27999,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B; main at C; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C; main at D, tests at D; HEAD on main",
-    "A first, B after A, C after B, D after C; main at D, tests at C; HEAD on main",
     "A first, B after A, C after B, D after C; main at C, tests at D; HEAD on tests",
+    "A first, B after A, C after B, D after C; main at D, tests at C; HEAD on main",
     "A first, B after A, C after B, D after C, A′ first, B′ after A′, C′ after B′; main at D, tests at C′; HEAD on main"
    ],
    "pictures": [
@@ -26496,56 +28074,6 @@ window.GITFABLES_BANK = {
       {
        "id": "D",
        "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "tests",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
        "y": 1
       }
      ],
@@ -26573,6 +28101,56 @@ window.GITFABLES_BANK = {
        "text": "tests",
        "at": "D",
        "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "tests",
+       "at": "C",
+       "head": false
       }
      ]
     },
@@ -26650,8 +28228,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "git branch tests makes a new pointer at C, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit D moves main and leaves tests behind. Choice A comes from thinking a new branch moves along with main. Choice C comes from thinking git branch also switches to the new branch. Choice D comes from thinking a branch is a copy of the files. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "answer": 2,
+   "explanation": "git branch tests makes a new pointer at C, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit D moves main and leaves tests behind. Choice A comes from thinking a new branch moves along with main. Choice B comes from thinking git branch also switches to the new branch. Choice D comes from thinking a branch is a copy of the files. In GitHub Desktop, git commit is the Commit button under your changes.",
    "moral": "A branch is a name for a commit, not a copy of the files.",
    "difficultyInputs": {
     "level": 1,
@@ -26714,8 +28292,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B; main at C; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C, A′ first, B′ after A′, C′ after B′; main at D, login at C′; HEAD on main",
-    "A first, B after A, C after B, D after C; main at D, login at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, login at C; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, login at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at C, login at D; HEAD on login"
    ],
    "pictures": [
@@ -26837,7 +28415,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "login",
-       "at": "D",
+       "at": "C",
        "head": false
       }
      ]
@@ -26887,7 +28465,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "login",
-       "at": "C",
+       "at": "D",
        "head": false
       }
      ]
@@ -26943,8 +28521,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "git branch login makes a new pointer at C, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit D moves main and leaves login behind. Choice A comes from thinking a branch is a copy of the files. Choice B comes from thinking a new branch moves along with main. Choice D comes from thinking git branch also switches to the new branch. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "answer": 1,
+   "explanation": "git branch login makes a new pointer at C, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit D moves main and leaves login behind. Choice A comes from thinking a branch is a copy of the files. Choice C comes from thinking a new branch moves along with main. Choice D comes from thinking git branch also switches to the new branch. In GitHub Desktop, git commit is the Commit button under your changes.",
    "moral": "A branch is a name for a commit, not a copy of the files.",
    "difficultyInputs": {
     "level": 1,
@@ -27006,62 +28584,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B; main at C; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C; main at D, layout at C; HEAD on main",
     "A first, B after A, C after B, D after C; main at C, layout at D; HEAD on layout",
     "A first, B after A, C after B, D after C; main at D, layout at D; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, layout at C; HEAD on main",
     "A first, B after A, C after B, D after C, A′ first, B′ after A′, C′ after B′; main at D, layout at C′; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "layout",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -27158,6 +28686,56 @@ window.GITFABLES_BANK = {
       {
        "text": "layout",
        "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "layout",
+       "at": "C",
        "head": false
       }
      ]
@@ -27236,8 +28814,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "git branch layout makes a new pointer at C, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit D moves main and leaves layout behind. Choice B comes from thinking git branch also switches to the new branch. Choice C comes from thinking a new branch moves along with main. Choice D comes from thinking a branch is a copy of the files. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "answer": 2,
+   "explanation": "git branch layout makes a new pointer at C, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit D moves main and leaves layout behind. Choice A comes from thinking git branch also switches to the new branch. Choice B comes from thinking a new branch moves along with main. Choice D comes from thinking a branch is a copy of the files. In GitHub Desktop, git commit is the Commit button under your changes.",
    "moral": "A branch is a name for a commit, not a copy of the files.",
    "difficultyInputs": {
     "level": 1,
@@ -27301,8 +28879,8 @@ window.GITFABLES_BANK = {
    "choices": [
     "A first, B after A, C after B, D after C; main at D, layout at D; HEAD on layout",
     "A first, B after A, C after B, D after C; main at C, layout at D; HEAD on main",
-    "A first, B after A, C after B, D after C; main at C, layout at D; HEAD on layout",
-    "A first, B after A, C after B, D after C; main at D, layout at C; HEAD on main"
+    "A first, B after A, C after B, D after C; main at D, layout at C; HEAD on main",
+    "A first, B after A, C after B, D after C; main at C, layout at D; HEAD on layout"
    ],
    "pictures": [
     {
@@ -27425,6 +29003,56 @@ window.GITFABLES_BANK = {
       {
        "id": "D",
        "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "layout",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
        "y": 1
       }
      ],
@@ -27454,60 +29082,10 @@ window.GITFABLES_BANK = {
        "head": true
       }
      ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "layout",
-       "at": "C",
-       "head": false
-      }
-     ]
     }
    ],
-   "answer": 2,
-   "explanation": "git switch -c layout makes layout at C and puts HEAD on it. The new commit D then move layout forward; main still points at C. Choice A comes from thinking main moves with the new commits. Choice B comes from thinking HEAD stays on main. Choice D comes from thinking the commits go on main until you push the branch. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes.",
+   "answer": 3,
+   "explanation": "git switch -c layout makes layout at C and puts HEAD on it. The new commit D then move layout forward; main still points at C. Choice A comes from thinking main moves with the new commits. Choice B comes from thinking HEAD stays on main. Choice C comes from thinking the commits go on main until you push the branch. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes.",
    "moral": "The branch HEAD is on is the one that moves.",
    "difficultyInputs": {
     "level": 1,
@@ -27883,8 +29461,8 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first; main at A; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after A; main at D, theme at D; HEAD on main",
     "A first, B after A, C after B, D after A; main at D, theme at C; HEAD on main",
+    "A first, B after A, C after B, D after A; main at D, theme at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, theme at C; HEAD on main",
     "A first, D after A; main at D, theme at A; HEAD on main"
    ],
@@ -27934,7 +29512,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "theme",
-       "at": "D",
+       "at": "C",
        "head": false
       }
      ]
@@ -27984,7 +29562,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "theme",
-       "at": "C",
+       "at": "D",
        "head": false
       }
      ]
@@ -28072,8 +29650,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "B and C are made on theme. Switching back to main puts HEAD on main, which still points at A, so D's parent is A and the history splits in two. Choice A comes from thinking the branch follows main. Choice C comes from thinking switching back to main brings the branch's commits along. Choice D comes from thinking switching branches throws away the branch's commits. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
+   "answer": 0,
+   "explanation": "B and C are made on theme. Switching back to main puts HEAD on main, which still points at A, so D's parent is A and the history splits in two. Choice B comes from thinking the branch follows main. Choice C comes from thinking switching back to main brings the branch's commits along. Choice D comes from thinking switching branches throws away the branch's commits. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
    "moral": "Switching branches changes where your next commit goes.",
    "difficultyInputs": {
     "level": 1,
@@ -28415,62 +29993,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B; main at C, layout at B; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after B; main at C, layout at D; HEAD on layout",
     "A first, B after A, C after B, D after B; main at D, layout at D; HEAD on layout",
     "A first, B after A, C after B, D after C; main at C, layout at D; HEAD on layout",
+    "A first, B after A, C after B, D after B; main at C, layout at D; HEAD on layout",
     "A first, B after A, C after B, D after C; main at D, layout at B; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "B",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": false
-      },
-      {
-       "text": "layout",
-       "at": "D",
-       "head": true
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -28555,6 +30083,56 @@ window.GITFABLES_BANK = {
       ],
       [
        "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": false
+      },
+      {
+       "text": "layout",
+       "at": "D",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B",
        "D"
       ]
      ],
@@ -28622,8 +30200,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "git switch layout puts HEAD on layout, at B. The commit D follows B and moves layout; main stays at C, so the history splits. Choice B comes from thinking main moves with the commit too. Choice C comes from thinking switching brings the branch up to date with main first. Choice D comes from thinking the commit always goes on main. In GitHub Desktop, git switch is choosing the branch from the Current branch menu; git commit is the Commit button under your changes.",
+   "answer": 2,
+   "explanation": "git switch layout puts HEAD on layout, at B. The commit D follows B and moves layout; main stays at C, so the history splits. Choice A comes from thinking main moves with the commit too. Choice B comes from thinking switching brings the branch up to date with main first. Choice D comes from thinking the commit always goes on main. In GitHub Desktop, git switch is choosing the branch from the Current branch menu; git commit is the Commit button under your changes.",
    "moral": "A new commit follows whatever commit HEAD is on.",
    "difficultyInputs": {
     "level": 1,
@@ -28691,9 +30269,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B; main at C, search at B; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C; main at D, search at B; HEAD on main",
+    "A first, B after A, C after B, D after B; main at C, search at D; HEAD on search",
     "A first, B after A, C after B, D after C; main at C, search at D; HEAD on search",
-    "A first, B after A, C after B, D after B; main at D, search at D; HEAD on search",
-    "A first, B after A, C after B, D after B; main at C, search at D; HEAD on search"
+    "A first, B after A, C after B, D after B; main at D, search at D; HEAD on search"
    ],
    "pictures": [
     {
@@ -28779,6 +30357,56 @@ window.GITFABLES_BANK = {
        "C"
       ],
       [
+       "B",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": false
+      },
+      {
+       "text": "search",
+       "at": "D",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
        "C",
        "D"
       ]
@@ -28845,60 +30473,10 @@ window.GITFABLES_BANK = {
        "head": true
       }
      ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "B",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": false
-      },
-      {
-       "text": "search",
-       "at": "D",
-       "head": true
-      }
-     ]
     }
    ],
-   "answer": 3,
-   "explanation": "git switch search puts HEAD on search, at B. The commit D follows B and moves search; main stays at C, so the history splits. Choice A comes from thinking the commit always goes on main. Choice B comes from thinking switching brings the branch up to date with main first. Choice C comes from thinking main moves with the commit too. In GitHub Desktop, git switch is choosing the branch from the Current branch menu; git commit is the Commit button under your changes.",
+   "answer": 1,
+   "explanation": "git switch search puts HEAD on search, at B. The commit D follows B and moves search; main stays at C, so the history splits. Choice A comes from thinking the commit always goes on main. Choice C comes from thinking switching brings the branch up to date with main first. Choice D comes from thinking main moves with the commit too. In GitHub Desktop, git switch is choosing the branch from the Current branch menu; git commit is the Commit button under your changes.",
    "moral": "A new commit follows whatever commit HEAD is on.",
    "difficultyInputs": {
     "level": 1,
@@ -29024,9 +30602,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A; main at B; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C; main at D, layout at C; HEAD on main",
-    "A first, B after A, C after B, D after B; main at D, layout at C; HEAD on main",
     "A first, B after A, D after B; main at D, layout at B; HEAD on main",
-    "A first, B after A, C after B, D after B; main at D, layout at D; HEAD on main"
+    "A first, B after A, C after B, D after B; main at D, layout at D; HEAD on main",
+    "A first, B after A, C after B, D after B; main at D, layout at C; HEAD on main"
    ],
    "pictures": [
     {
@@ -29063,56 +30641,6 @@ window.GITFABLES_BANK = {
       ],
       [
        "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "layout",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "B",
        "D"
       ]
      ],
@@ -29219,10 +30747,60 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "layout",
+       "at": "C",
+       "head": false
+      }
+     ]
     }
    ],
-   "answer": 1,
-   "explanation": "C is made on layout. Switching back to main puts HEAD on main, which still points at B, so D's parent is B and the history splits in two. Choice A comes from thinking switching back to main brings the branch's commits along. Choice C comes from thinking switching branches throws away the branch's commits. Choice D comes from thinking the branch follows main. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
+   "answer": 3,
+   "explanation": "C is made on layout. Switching back to main puts HEAD on main, which still points at B, so D's parent is B and the history splits in two. Choice A comes from thinking switching back to main brings the branch's commits along. Choice B comes from thinking switching branches throws away the branch's commits. Choice C comes from thinking the branch follows main. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
    "moral": "Switching branches changes where your next commit goes.",
    "difficultyInputs": {
     "level": 1,
@@ -29279,8 +30857,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A; main at B; HEAD on main",
    "choices": [
     "A first, B after A, E after B; main at E, search at B; HEAD on main",
-    "A first, B after A, C after B, D after C, E after B; main at E, search at E; HEAD on main",
     "A first, B after A, C after B, D after C, E after B; main at E, search at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E after B; main at E, search at E; HEAD on main",
     "A first, B after A, C after B, D after C, E after D; main at E, search at D; HEAD on main"
    ],
    "pictures": [
@@ -29379,7 +30957,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "search",
-       "at": "E",
+       "at": "D",
        "head": false
       }
      ]
@@ -29438,7 +31016,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "search",
-       "at": "D",
+       "at": "E",
        "head": false
       }
      ]
@@ -29503,8 +31081,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "C and D are made on search. Switching back to main puts HEAD on main, which still points at B, so E's parent is B and the history splits in two. Choice A comes from thinking switching branches throws away the branch's commits. Choice B comes from thinking the branch follows main. Choice D comes from thinking switching back to main brings the branch's commits along. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
+   "answer": 1,
+   "explanation": "C and D are made on search. Switching back to main puts HEAD on main, which still points at B, so E's parent is B and the history splits in two. Choice A comes from thinking switching branches throws away the branch's commits. Choice C comes from thinking the branch follows main. Choice D comes from thinking switching back to main brings the branch's commits along. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
    "moral": "Switching branches changes where your next commit goes.",
    "difficultyInputs": {
     "level": 1,
@@ -29889,9 +31467,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B; main at C; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C, E after C; main at E, docs at E; HEAD on main",
+    "A first, B after A, C after B, D after C, E after C; main at E, docs at D; HEAD on main",
     "A first, B after A, C after B, E after C; main at E, docs at C; HEAD on main",
-    "A first, B after A, C after B, D after C, E after D; main at E, docs at D; HEAD on main",
-    "A first, B after A, C after B, D after C, E after C; main at E, docs at D; HEAD on main"
+    "A first, B after A, C after B, D after C, E after D; main at E, docs at D; HEAD on main"
    ],
    "pictures": [
     {
@@ -29949,6 +31527,65 @@ window.GITFABLES_BANK = {
       {
        "text": "docs",
        "at": "E",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
+       "head": true
+      },
+      {
+       "text": "docs",
+       "at": "D",
        "head": false
       }
      ]
@@ -30061,69 +31698,10 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "C",
-       "E"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
-       "head": true
-      },
-      {
-       "text": "docs",
-       "at": "D",
-       "head": false
-      }
-     ]
     }
    ],
-   "answer": 3,
-   "explanation": "D is made on docs. Switching back to main puts HEAD on main, which still points at C, so E's parent is C and the history splits in two. Choice A comes from thinking the branch follows main. Choice B comes from thinking switching branches throws away the branch's commits. Choice C comes from thinking switching back to main brings the branch's commits along. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
+   "answer": 1,
+   "explanation": "D is made on docs. Switching back to main puts HEAD on main, which still points at C, so E's parent is C and the history splits in two. Choice A comes from thinking the branch follows main. Choice C comes from thinking switching branches throws away the branch's commits. Choice D comes from thinking switching back to main brings the branch's commits along. In GitHub Desktop, git switch -c is Branch > New branch; git commit is the Commit button under your changes; git switch is choosing the branch from the Current branch menu.",
    "moral": "Switching branches changes where your next commit goes.",
    "difficultyInputs": {
     "level": 1,
@@ -30504,13 +32082,13 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after A, E after D; main at E, search at C; HEAD on main",
    "choices": [
+    "A, B and C",
     "A, B, C, D and E",
     "A, D and E",
-    "C",
-    "A, B and C"
+    "C"
    ],
-   "answer": 3,
-   "explanation": "A branch contains every commit you can reach from it by following parents: C and B, then A. D and E came after the split, on main, so search does not contain them. git log search lists exactly these. Choice A comes from thinking every commit is on every branch. Choice B comes from thinking the branch has the commits made on main after it. Choice C comes from thinking a branch is only its latest commit.",
+   "answer": 0,
+   "explanation": "A branch contains every commit you can reach from it by following parents: C and B, then A. D and E came after the split, on main, so search does not contain them. git log search lists exactly these. Choice B comes from thinking every commit is on every branch. Choice C comes from thinking the branch has the commits made on main after it. Choice D comes from thinking a branch is only its latest commit.",
    "moral": "A branch contains its whole history, back to the first commit.",
    "difficultyInputs": {
     "level": 1,
@@ -30877,9 +32455,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after C; main at A, fix at D; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C, B′ after A, C′ after B′, D′ after C′; main at D′, fix at D; HEAD on main",
-    "A first, B after A, C after B, D after C; main at D, fix at D; HEAD on main",
     "A first, B after A, C after B, D after C, M after A and D; main at M, fix at D; HEAD on main",
-    "A first, B after A, C after B, D after C; main at D, fix at A; HEAD on main"
+    "A first, B after A, C after B, D after C; main at D, fix at A; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, fix at D; HEAD on main"
    ],
    "pictures": [
     {
@@ -30950,56 +32528,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "D′",
-       "head": true
-      },
-      {
-       "text": "fix",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
        "head": true
       },
       {
@@ -31121,10 +32649,60 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "fix",
+       "at": "D",
+       "head": false
+      }
+     ]
     }
    ],
-   "answer": 1,
-   "explanation": "Here main has nothing that fix lacks: fix is just further along the same line. So git fast-forwards: it slides main forward to D. No new commit is made, and fix does not move. Choice A comes from thinking a merge copies the commits onto main. Choice C comes from thinking every merge makes a merge commit. Choice D comes from thinking a merge moves the branch back to main. In GitHub Desktop, git merge is Branch > Merge into current branch.",
+   "answer": 3,
+   "explanation": "Here main has nothing that fix lacks: fix is just further along the same line. So git fast-forwards: it slides main forward to D. No new commit is made, and fix does not move. Choice A comes from thinking a merge copies the commits onto main. Choice B comes from thinking every merge makes a merge commit. Choice C comes from thinking a merge moves the branch back to main. In GitHub Desktop, git merge is Branch > Merge into current branch.",
    "moral": "When one branch is just behind the other, a merge only moves a pointer.",
    "difficultyInputs": {
     "level": 2,
@@ -31199,8 +32777,8 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after C; main at C, theme at D; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C; main at D, theme at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, theme at C; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, theme at D; HEAD on main",
     "A first, B after A, C after B, D after C, M after C and D; main at M, theme at D; HEAD on main",
     "A first, B after A, C after B, D after C, D′ after C; main at D′, theme at D; HEAD on main"
    ],
@@ -31250,7 +32828,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "theme",
-       "at": "D",
+       "at": "C",
        "head": false
       }
      ]
@@ -31300,7 +32878,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "theme",
-       "at": "C",
+       "at": "D",
        "head": false
       }
      ]
@@ -31428,8 +33006,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "Here main has nothing that theme lacks: theme is just further along the same line. So git fast-forwards: it slides main forward to D. No new commit is made, and theme does not move. Choice B comes from thinking a merge moves the branch back to main. Choice C comes from thinking every merge makes a merge commit. Choice D comes from thinking a merge copies the commits onto main. In GitHub Desktop, git merge is Branch > Merge into current branch.",
+   "answer": 1,
+   "explanation": "Here main has nothing that theme lacks: theme is just further along the same line. So git fast-forwards: it slides main forward to D. No new commit is made, and theme does not move. Choice A comes from thinking a merge moves the branch back to main. Choice C comes from thinking every merge makes a merge commit. Choice D comes from thinking a merge copies the commits onto main. In GitHub Desktop, git merge is Branch > Merge into current branch.",
    "moral": "When one branch is just behind the other, a merge only moves a pointer.",
    "difficultyInputs": {
     "level": 2,
@@ -31504,12 +33082,62 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after C; main at A, layout at D; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C, B′ after A, C′ after B′, D′ after C′; main at D′, layout at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, layout at D; HEAD on main",
+    "A first, B after A, C after B, D after C, B′ after A, C′ after B′, D′ after C′; main at D′, layout at D; HEAD on main",
     "A first, B after A, C after B, D after C, M after A and D; main at M, layout at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, layout at A; HEAD on main"
    ],
    "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      },
+      {
+       "text": "layout",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
     {
      "nodes": [
       {
@@ -31578,56 +33206,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "D′",
-       "head": true
-      },
-      {
-       "text": "layout",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
        "head": true
       },
       {
@@ -31751,8 +33329,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "Here main has nothing that layout lacks: layout is just further along the same line. So git fast-forwards: it slides main forward to D. No new commit is made, and layout does not move. Choice A comes from thinking a merge copies the commits onto main. Choice C comes from thinking every merge makes a merge commit. Choice D comes from thinking a merge moves the branch back to main. In GitHub Desktop, git merge is Branch > Merge into current branch.",
+   "answer": 0,
+   "explanation": "Here main has nothing that layout lacks: layout is just further along the same line. So git fast-forwards: it slides main forward to D. No new commit is made, and layout does not move. Choice B comes from thinking a merge copies the commits onto main. Choice C comes from thinking every merge makes a merge commit. Choice D comes from thinking a merge moves the branch back to main. In GitHub Desktop, git merge is Branch > Merge into current branch.",
    "moral": "When one branch is just behind the other, a merge only moves a pointer.",
    "difficultyInputs": {
     "level": 2,
@@ -31831,12 +33409,39 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after A, M after C and B; main at M, layout at B; HEAD on main",
    "choices": [
-    "A first, B after A, C after A, M after C and B; main at M; HEAD on main",
     "A first, C after A; main at C; HEAD on main",
+    "A first, B after A, C after A, M after C and B; main at M; HEAD on main",
     "A first, C after A, M after C, B′ after M; main at B′; HEAD on main",
     "A first, C after A, M after C; main at M; HEAD on main"
    ],
    "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 1,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      }
+     ]
+    },
     {
      "nodes": [
       {
@@ -31882,33 +33487,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "M",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 1,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
        "head": true
       }
      ]
@@ -31995,8 +33573,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "git branch -d deletes only the name layout, and only because it is merged. B is still reachable from main through the merge commit M, so the picture keeps it. Choice B comes from thinking deleting a branch undoes its merge. Choice C comes from thinking the commits move onto main as copies. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
+   "answer": 1,
+   "explanation": "git branch -d deletes only the name layout, and only because it is merged. B is still reachable from main through the merge commit M, so the picture keeps it. Choice A comes from thinking deleting a branch undoes its merge. Choice C comes from thinking the commits move onto main as copies. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
    "moral": "Once merged, a branch name is just a bookmark you can throw away.",
    "difficultyInputs": {
     "level": 2,
@@ -32075,12 +33653,61 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after A, M after C and B; main at M, export at B; HEAD on main",
    "choices": [
+    "A first, B after A, C after A, M after C and B; main at M; HEAD on main",
     "A first, C after A, M after C; main at M; HEAD on main",
     "A first, C after A; main at C; HEAD on main",
-    "A first, B after A, C after A, M after C and B; main at M; HEAD on main",
     "A first, C after A, M after C, B′ after M; main at B′; HEAD on main"
    ],
    "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "M",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "M"
+      ],
+      [
+       "B",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      }
+     ]
+    },
     {
      "nodes": [
       {
@@ -32152,55 +33779,6 @@ window.GITFABLES_BANK = {
        "y": 0
       },
       {
-       "id": "B",
-       "x": 1,
-       "y": 1
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "M",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "A",
-       "C"
-      ],
-      [
-       "C",
-       "M"
-      ],
-      [
-       "B",
-       "M"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "M",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
        "id": "C",
        "x": 1,
        "y": 0
@@ -32239,8 +33817,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "git branch -d deletes only the name export, and only because it is merged. B is still reachable from main through the merge commit M, so the picture keeps it. Choice A comes from thinking a deleted branch deletes its commits. Choice B comes from thinking deleting a branch undoes its merge. Choice D comes from thinking the commits move onto main as copies. In GitHub Desktop, deleting a branch is Branch > Delete.",
+   "answer": 0,
+   "explanation": "git branch -d deletes only the name export, and only because it is merged. B is still reachable from main through the merge commit M, so the picture keeps it. Choice B comes from thinking a deleted branch deletes its commits. Choice C comes from thinking deleting a branch undoes its merge. Choice D comes from thinking the commits move onto main as copies. In GitHub Desktop, deleting a branch is Branch > Delete.",
    "moral": "Once merged, a branch name is just a bookmark you can throw away.",
    "difficultyInputs": {
     "level": 2,
@@ -32901,8 +34479,8 @@ window.GITFABLES_BANK = {
    "choices": [
     "A first, B after A, C′ after B; main at C′, login at B; HEAD on main",
     "A first, B after A, C after A, M after C; main at M, login at B; HEAD on main",
-    "A first, B after A, C after A, M after C and B; main at M, login at B; HEAD on main",
-    "A first, B after A; main at B, login at B; HEAD on main"
+    "A first, B after A; main at B, login at B; HEAD on main",
+    "A first, B after A, C after A, M after C and B; main at M, login at B; HEAD on main"
    ],
    "pictures": [
     {
@@ -33006,6 +34584,38 @@ window.GITFABLES_BANK = {
       {
        "id": "B",
        "x": 1,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
        "y": 1
       },
       {
@@ -33049,42 +34659,10 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "B",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "B",
-       "head": false
-      }
-     ]
     }
    ],
-   "answer": 2,
-   "explanation": "Both branches have commits the other lacks (B on login, C on main), so git cannot fast-forward. It makes a merge commit M with two parents, C and B, and moves main to it. login stays where it was. Choice A comes from thinking merge and rebase do the same thing. Choice B comes from thinking a merge commit has only one parent. Choice D comes from thinking a merge can just fast-forward, dropping main's own commits. In GitHub Desktop, git merge is Branch > Merge into current branch.",
+   "answer": 3,
+   "explanation": "Both branches have commits the other lacks (B on login, C on main), so git cannot fast-forward. It makes a merge commit M with two parents, C and B, and moves main to it. login stays where it was. Choice A comes from thinking merge and rebase do the same thing. Choice B comes from thinking a merge commit has only one parent. Choice C comes from thinking a merge can just fast-forward, dropping main's own commits. In GitHub Desktop, git merge is Branch > Merge into current branch.",
    "moral": "A merge commit has two parents and moves only the current branch.",
    "difficultyInputs": {
     "level": 2,
@@ -33173,8 +34751,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after C, M after B and D; main at M, tests at D; HEAD on main",
    "choices": [
     "A first, B after A; main at B; HEAD on main",
-    "A first, B after A, C after B, D after C, M after B and D; main at M; HEAD on main",
     "A first, B after A, M after B, C′ after M, D′ after C′; main at D′; HEAD on main",
+    "A first, B after A, C after B, D after C, M after B and D; main at M; HEAD on main",
     "A first, B after A, M after B; main at M; HEAD on main"
    ],
    "pictures": [
@@ -33201,6 +34779,60 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "B",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "M",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 3,
+       "y": 0
+      },
+      {
+       "id": "D′",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "M"
+      ],
+      [
+       "M",
+       "C′"
+      ],
+      [
+       "C′",
+       "D′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D′",
        "head": true
       }
      ]
@@ -33279,60 +34911,6 @@ window.GITFABLES_BANK = {
        "id": "M",
        "x": 2,
        "y": 0
-      },
-      {
-       "id": "C′",
-       "x": 3,
-       "y": 0
-      },
-      {
-       "id": "D′",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "M"
-      ],
-      [
-       "M",
-       "C′"
-      ],
-      [
-       "C′",
-       "D′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D′",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "M",
-       "x": 2,
-       "y": 0
       }
      ],
      "edges": [
@@ -33354,8 +34932,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "git branch -d deletes only the name tests, and only because it is merged. C and D are still reachable from main through the merge commit M, so the picture keeps them. Choice A comes from thinking deleting a branch undoes its merge. Choice C comes from thinking the commits move onto main as copies. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
+   "answer": 2,
+   "explanation": "git branch -d deletes only the name tests, and only because it is merged. C and D are still reachable from main through the merge commit M, so the picture keeps them. Choice A comes from thinking deleting a branch undoes its merge. Choice B comes from thinking the commits move onto main as copies. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
    "moral": "Once merged, a branch name is just a bookmark you can throw away.",
    "difficultyInputs": {
     "level": 2,
@@ -34488,8 +36066,8 @@ window.GITFABLES_BANK = {
    "choices": [
     "A first, B after A, C after B, D after A, E after D, M after E; main at M, login at C; HEAD on main",
     "A first, B after A, C after B, D after A, E after D, M after E and C; main at M, login at M; HEAD on main",
-    "A first, B after A, C after B; main at C, login at C; HEAD on main",
-    "A first, B after A, C after B, D after A, E after D, M after E and C; main at M, login at C; HEAD on main"
+    "A first, B after A, C after B, D after A, E after D, M after E and C; main at M, login at C; HEAD on main",
+    "A first, B after A, C after B; main at C, login at C; HEAD on main"
    ],
    "pictures": [
     {
@@ -34642,47 +36220,6 @@ window.GITFABLES_BANK = {
       {
        "id": "B",
        "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
        "y": 1
       },
       {
@@ -34744,10 +36281,51 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "C",
+       "head": false
+      }
+     ]
     }
    ],
-   "answer": 3,
-   "explanation": "Both branches have commits the other lacks (B and C on login, D and E on main), so git cannot fast-forward. It makes a merge commit M with two parents, E and C, and moves main to it. login stays where it was. Choice A comes from thinking a merge commit has only one parent. Choice B comes from thinking a merge moves both branches. Choice C comes from thinking a merge can just fast-forward, dropping main's own commits. In GitHub Desktop, git merge is Branch > Merge into current branch.",
+   "answer": 2,
+   "explanation": "Both branches have commits the other lacks (B and C on login, D and E on main), so git cannot fast-forward. It makes a merge commit M with two parents, E and C, and moves main to it. login stays where it was. Choice A comes from thinking a merge commit has only one parent. Choice B comes from thinking a merge moves both branches. Choice D comes from thinking a merge can just fast-forward, dropping main's own commits. In GitHub Desktop, git merge is Branch > Merge into current branch.",
    "moral": "A merge commit has two parents and moves only the current branch.",
    "difficultyInputs": {
     "level": 2,
@@ -35494,71 +37072,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, E after A; main at E, origin/main at A; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C, E after A; main at E, origin/main at D; HEAD on main",
     "A first, B after A, C after B, D after C, E after A, M after E and D; main at M, origin/main at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E after A; main at E, origin/main at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, origin/main at D; HEAD on main",
     "A first, E after A; main at E, origin/main at A; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 1
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "A",
-       "E"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -35622,6 +37141,65 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "M",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
        "head": true
       },
       {
@@ -35714,8 +37292,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "git fetch downloads B, C and D and moves origin/main, your record of the shared repository, to D. Your own main is untouched, still at E; merging is a separate step. Choice B comes from thinking fetch also merges. Choice C comes from thinking fetch moves your own main. Choice D comes from thinking fetch changes nothing you can see. In GitHub Desktop, git fetch is Fetch origin.",
+   "answer": 1,
+   "explanation": "git fetch downloads B, C and D and moves origin/main, your record of the shared repository, to D. Your own main is untouched, still at E; merging is a separate step. Choice A comes from thinking fetch also merges. Choice C comes from thinking fetch moves your own main. Choice D comes from thinking fetch changes nothing you can see. In GitHub Desktop, git fetch is Fetch origin.",
    "moral": "Fetch updates origin/main and nothing else.",
    "difficultyInputs": {
     "level": 2,
@@ -35729,6 +37307,230 @@ window.GITFABLES_BANK = {
   },
   {
    "id": "gf-u-0047",
+   "template": "fetch",
+   "concept": "remote",
+   "level": 2,
+   "title": "Fetch",
+   "kind": "graph",
+   "prompt": "A teammate pushed B after your A. You have since committed C. Which picture shows the history after git fetch?",
+   "commands": [
+    "git fetch"
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 1,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "C"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "C",
+      "head": true
+     },
+     {
+      "text": "origin/main",
+      "at": "A",
+      "head": false
+     }
+    ]
+   },
+   "beforeText": "A first, C after A; main at C, origin/main at A; HEAD on main",
+   "choices": [
+    "A first, B after A, C after A, M after C and B; main at M, origin/main at B; HEAD on main",
+    "A first, B after A; main at B, origin/main at B; HEAD on main",
+    "A first, C after A; main at C, origin/main at A; HEAD on main",
+    "A first, B after A, C after A; main at C, origin/main at B; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "M",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "M"
+      ],
+      [
+       "B",
+       "M"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "M",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 1,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "A",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "B",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 3,
+   "explanation": "git fetch downloads B and moves origin/main, your record of the shared repository, to B. Your own main is untouched, still at C; merging is a separate step. Choice A comes from thinking fetch also merges. Choice B comes from thinking fetch moves your own main. Choice C comes from thinking fetch changes nothing you can see. In GitHub Desktop, git fetch is Fetch origin.",
+   "moral": "Fetch updates origin/main and nothing else.",
+   "difficultyInputs": {
+    "level": 2,
+    "steps": 2,
+    "size": 2
+   },
+   "difficulty": 5.5,
+   "seed": "u-fetch-4:30",
+   "serial": 47,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-u-0048",
    "template": "fetch",
    "concept": "remote",
    "level": 2,
@@ -36020,11 +37822,11 @@ window.GITFABLES_BANK = {
    },
    "difficulty": 5.75,
    "seed": "u-fetch-0:0",
-   "serial": 47,
+   "serial": 48,
    "puzzleVersion": 1
   },
   {
-   "id": "gf-u-0048",
+   "id": "gf-u-0049",
    "template": "fetch",
    "concept": "remote",
    "level": 2,
@@ -36343,320 +38145,6 @@ window.GITFABLES_BANK = {
    },
    "difficulty": 5.75,
    "seed": "u-fetch-1:0",
-   "serial": 48,
-   "puzzleVersion": 1
-  },
-  {
-   "id": "gf-u-0049",
-   "template": "fetch",
-   "concept": "remote",
-   "level": 2,
-   "title": "Fetch",
-   "kind": "graph",
-   "prompt": "A teammate pushed D after your C. You have since committed E. Which picture shows the history after git fetch?",
-   "commands": [
-    "git fetch"
-   ],
-   "before": {
-    "nodes": [
-     {
-      "id": "A",
-      "x": 0,
-      "y": 0
-     },
-     {
-      "id": "B",
-      "x": 1,
-      "y": 0
-     },
-     {
-      "id": "C",
-      "x": 2,
-      "y": 0
-     },
-     {
-      "id": "E",
-      "x": 3,
-      "y": 0
-     }
-    ],
-    "edges": [
-     [
-      "A",
-      "B"
-     ],
-     [
-      "B",
-      "C"
-     ],
-     [
-      "C",
-      "E"
-     ]
-    ],
-    "tags": [
-     {
-      "text": "main",
-      "at": "E",
-      "head": true
-     },
-     {
-      "text": "origin/main",
-      "at": "C",
-      "head": false
-     }
-    ]
-   },
-   "beforeText": "A first, B after A, C after B, E after C; main at E, origin/main at C; HEAD on main",
-   "choices": [
-    "A first, B after A, C after B, E after C; main at E, origin/main at C; HEAD on main",
-    "A first, B after A, C after B, D after C; main at D, origin/main at D; HEAD on main",
-    "A first, B after A, C after B, D after C, E after C, M after E and D; main at M, origin/main at D; HEAD on main",
-    "A first, B after A, C after B, D after C, E after C; main at E, origin/main at D; HEAD on main"
-   ],
-   "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "E",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "E"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      },
-      {
-       "id": "M",
-       "x": 5,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "C",
-       "E"
-      ],
-      [
-       "E",
-       "M"
-      ],
-      [
-       "D",
-       "M"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "M",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "C",
-       "E"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "D",
-       "head": false
-      }
-     ]
-    }
-   ],
-   "answer": 3,
-   "explanation": "git fetch downloads D and moves origin/main, your record of the shared repository, to D. Your own main is untouched, still at E; merging is a separate step. Choice A comes from thinking fetch changes nothing you can see. Choice B comes from thinking fetch moves your own main. Choice C comes from thinking fetch also merges. In GitHub Desktop, git fetch is Fetch origin.",
-   "moral": "Fetch updates origin/main and nothing else.",
-   "difficultyInputs": {
-    "level": 2,
-    "steps": 2,
-    "size": 4
-   },
-   "difficulty": 6,
-   "seed": "u-fetch-3:2",
    "serial": 49,
    "puzzleVersion": 1
   },
@@ -36724,9 +38212,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, F after C; main at F, origin/main at C; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C, E after D, F after C; main at F, origin/main at E; HEAD on main",
-    "A first, B after A, C after B, D after C, E after D; main at E, origin/main at E; HEAD on main",
     "A first, B after A, C after B, F after C; main at F, origin/main at C; HEAD on main",
-    "A first, B after A, C after B, D after C, E after D, F after C, M after F and E; main at M, origin/main at E; HEAD on main"
+    "A first, B after A, C after B, D after C, E after D, F after C, M after F and E; main at M, origin/main at E; HEAD on main",
+    "A first, B after A, C after B, D after C, E after D; main at E, origin/main at E; HEAD on main"
    ],
    "pictures": [
     {
@@ -36788,65 +38276,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "F",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "E",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "D",
-       "E"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
        "head": true
       },
       {
@@ -36986,10 +38415,69 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "E",
+       "head": false
+      }
+     ]
     }
    ],
    "answer": 0,
-   "explanation": "git fetch downloads D and E and moves origin/main, your record of the shared repository, to E. Your own main is untouched, still at F; merging is a separate step. Choice B comes from thinking fetch moves your own main. Choice C comes from thinking fetch changes nothing you can see. Choice D comes from thinking fetch also merges. In GitHub Desktop, git fetch is Fetch origin.",
+   "explanation": "git fetch downloads D and E and moves origin/main, your record of the shared repository, to E. Your own main is untouched, still at F; merging is a separate step. Choice B comes from thinking fetch changes nothing you can see. Choice C comes from thinking fetch also merges. Choice D comes from thinking fetch moves your own main. In GitHub Desktop, git fetch is Fetch origin.",
    "moral": "Fetch updates origin/main and nothing else.",
    "difficultyInputs": {
     "level": 2,
@@ -36997,7 +38485,7 @@ window.GITFABLES_BANK = {
     "size": 4
    },
    "difficulty": 6,
-   "seed": "u-fetch-4:15",
+   "seed": "u-fetch-3:3",
    "serial": 50,
    "puzzleVersion": 1
   },
@@ -37055,62 +38543,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, D after B; main at D, origin/main at B; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after B; main at D, origin/main at C; HEAD on main",
     "A first, B after A, C after B, D after B, M after D and C; main at M, origin/main at C; HEAD on main",
+    "A first, B after A, C after B, D after B; main at D, origin/main at C; HEAD on main",
     "A first, B after A, C after B; main at C, origin/main at C; HEAD on main",
     "A first, B after A, C after B, D′ after C; main at D′, origin/main at C; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "B",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -37165,6 +38603,56 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "M",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
        "head": true
       },
       {
@@ -37266,8 +38754,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "git pull is git fetch (which moves origin/main to C) followed by git merge origin/main. Your D and the teammate's C both follow B, so the merge cannot fast-forward and makes M with two parents. origin/main stays at C until you push. Choice A comes from thinking a pull only downloads. Choice C comes from thinking a pull replaces your commits with your teammate's. Choice D comes from thinking a pull always keeps the history in one line. In GitHub Desktop, git pull is Fetch origin, then Pull origin.",
+   "answer": 0,
+   "explanation": "git pull is git fetch (which moves origin/main to C) followed by git merge origin/main. Your D and the teammate's C both follow B, so the merge cannot fast-forward and makes M with two parents. origin/main stays at C until you push. Choice B comes from thinking a pull only downloads. Choice C comes from thinking a pull replaces your commits with your teammate's. Choice D comes from thinking a pull always keeps the history in one line. In GitHub Desktop, git pull is Fetch origin, then Pull origin.",
    "moral": "Pull is fetch plus merge: if both sides moved, you get a merge commit.",
    "difficultyInputs": {
     "level": 2,
@@ -38315,12 +39803,80 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, E after C, F after E; main at F, origin/main at C; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C, E after C, F after E, M after F and D; main at M, origin/main at D; HEAD on main",
     "A first, B after A, C after B, D after C, E after C, F after E; main at F, origin/main at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E after C, F after E, M after F and D; main at M, origin/main at D; HEAD on main",
     "A first, B after A, C after B, D after C, E after C, F after E, M after F and D; main at M, origin/main at M; HEAD on main",
     "A first, B after A, C after B, D after C, E′ after D, F′ after E′; main at F′, origin/main at D; HEAD on main"
    ],
    "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      },
+      {
+       "id": "F",
+       "x": 5,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "C",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "F",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
     {
      "nodes": [
       {
@@ -38393,74 +39949,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "M",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      },
-      {
-       "id": "F",
-       "x": 5,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "C",
-       "E"
-      ],
-      [
-       "E",
-       "F"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "F",
        "head": true
       },
       {
@@ -38620,8 +40108,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "git pull is git fetch (which moves origin/main to D) followed by git merge origin/main. Your E and F and the teammate's D both follow C, so the merge cannot fast-forward and makes M with two parents. origin/main stays at D until you push. Choice B comes from thinking a pull only downloads. Choice C comes from thinking a merge moves origin/main too. Choice D comes from thinking a pull always keeps the history in one line. In GitHub Desktop, git pull is Fetch origin, then Pull origin.",
+   "answer": 1,
+   "explanation": "git pull is git fetch (which moves origin/main to D) followed by git merge origin/main. Your E and F and the teammate's D both follow C, so the merge cannot fast-forward and makes M with two parents. origin/main stays at D until you push. Choice A comes from thinking a pull only downloads. Choice C comes from thinking a merge moves origin/main too. Choice D comes from thinking a pull always keeps the history in one line. In GitHub Desktop, git pull is Fetch origin, then Pull origin.",
    "moral": "Pull is fetch plus merge: if both sides moved, you get a merge commit.",
    "difficultyInputs": {
     "level": 2,
@@ -38674,8 +40162,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A; main at B; HEAD on main",
    "choices": [
     "A first; main at A; HEAD on main",
-    "A first, B after A; main at B; HEAD on main",
     "A first, B′ after A; main at B′; HEAD on main",
+    "A first, B after A; main at B; HEAD on main",
     "A first, B′ after B, B after A; main at B′; HEAD on main"
    ],
    "pictures": [
@@ -38704,33 +40192,6 @@ window.GITFABLES_BANK = {
        "y": 0
       },
       {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "B",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
        "id": "B′",
        "x": 1,
        "y": 0
@@ -38746,6 +40207,33 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "B′",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
        "head": true
       }
      ]
@@ -38787,8 +40275,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "A commit can't be changed. Amend makes a new commit, B′, with the fix and the same parent, and moves main to it. The old B is no longer on any branch. Choice A comes from thinking amend undoes the last commit. Choice B comes from thinking amend edits the commit in place, keeping it the same commit. Choice D comes from thinking amend adds a new commit on top. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
+   "answer": 1,
+   "explanation": "A commit can't be changed. Amend makes a new commit, B′, with the fix and the same parent, and moves main to it. The old B is no longer on any branch. Choice A comes from thinking amend undoes the last commit. Choice C comes from thinking amend edits the commit in place, keeping it the same commit. Choice D comes from thinking amend adds a new commit on top. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
    "moral": "Amend replaces the last commit with a new one; it never edits a commit.",
    "difficultyInputs": {
     "level": 2,
@@ -38855,9 +40343,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B; main at C, docs at C; HEAD on main",
    "choices": [
     "A first, B after A, C after B, C′ after C; main at C′, docs at C; HEAD on main",
-    "A first, B after A, C after B, C′ after B; main at C′, docs at C; HEAD on main",
     "A first, B after A, C after B; main at B, docs at C; HEAD on main",
-    "A first, B after A, C after B; main at C, docs at C; HEAD on main"
+    "A first, B after A, C after B; main at C, docs at C; HEAD on main",
+    "A first, B after A, C after B, C′ after B; main at C′, docs at C; HEAD on main"
    ],
    "pictures": [
     {
@@ -38894,56 +40382,6 @@ window.GITFABLES_BANK = {
       ],
       [
        "C",
-       "C′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C′",
-       "head": true
-      },
-      {
-       "text": "docs",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      },
-      {
-       "id": "C′",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "B",
        "C′"
       ]
      ],
@@ -39041,10 +40479,60 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "C′",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "B",
+       "C′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C′",
+       "head": true
+      },
+      {
+       "text": "docs",
+       "at": "C",
+       "head": false
+      }
+     ]
     }
    ],
-   "answer": 1,
-   "explanation": "A commit can't be changed. Amend makes a new commit, C′, with the fix and the same parent, and moves main to it. docs still points at the old C, which is why both show. Choice A comes from thinking amend adds a new commit on top. Choice C comes from thinking amend undoes the last commit. Choice D comes from thinking amend edits the commit in place, keeping it the same commit. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
+   "answer": 3,
+   "explanation": "A commit can't be changed. Amend makes a new commit, C′, with the fix and the same parent, and moves main to it. docs still points at the old C, which is why both show. Choice A comes from thinking amend adds a new commit on top. Choice B comes from thinking amend undoes the last commit. Choice C comes from thinking amend edits the commit in place, keeping it the same commit. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
    "moral": "Amend replaces the last commit with a new one; it never edits a commit.",
    "difficultyInputs": {
     "level": 2,
@@ -39110,94 +40598,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B; main at C, login at C; HEAD on main",
    "choices": [
+    "A first, B after A, C after B, C′ after B; main at C′, login at C; HEAD on main",
     "A first, B after A, C after B; main at C, login at C; HEAD on main",
     "A first, B after A, C′ after B; main at C′, login at C′; HEAD on main",
-    "A first, B after A, C after B, C′ after B; main at C′, login at C; HEAD on main",
     "A first, B after A, C after B, C′ after C; main at C′, login at C; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C′",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C′",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "C′",
-       "head": false
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -39264,6 +40670,88 @@ window.GITFABLES_BANK = {
        "id": "C",
        "x": 2,
        "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C′",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "C′",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
       },
       {
        "id": "C′",
@@ -39299,8 +40787,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "A commit can't be changed. Amend makes a new commit, C′, with the fix and the same parent, and moves main to it. login still points at the old C, which is why both show. Choice A comes from thinking amend edits the commit in place, keeping it the same commit. Choice B comes from thinking other branches follow the amended commit. Choice D comes from thinking amend adds a new commit on top. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
+   "answer": 0,
+   "explanation": "A commit can't be changed. Amend makes a new commit, C′, with the fix and the same parent, and moves main to it. login still points at the old C, which is why both show. Choice B comes from thinking amend edits the commit in place, keeping it the same commit. Choice C comes from thinking other branches follow the amended commit. Choice D comes from thinking amend adds a new commit on top. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
    "moral": "Amend replaces the last commit with a new one; it never edits a commit.",
    "difficultyInputs": {
     "level": 2,
@@ -39366,12 +40854,53 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B; main at C, layout at C; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, C′ after B; main at C′, layout at C; HEAD on main",
     "A first, B after A, C′ after B; main at C′, layout at C′; HEAD on main",
+    "A first, B after A, C after B, C′ after B; main at C′, layout at C; HEAD on main",
     "A first, B after A, C after B, C′ after C; main at C′, layout at C; HEAD on main",
     "A first, B after A, C after B; main at B, layout at C; HEAD on main"
    ],
    "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C′",
+       "head": true
+      },
+      {
+       "text": "layout",
+       "at": "C′",
+       "head": false
+      }
+     ]
+    },
     {
      "nodes": [
       {
@@ -39418,47 +40947,6 @@ window.GITFABLES_BANK = {
       {
        "text": "layout",
        "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C′",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C′",
-       "head": true
-      },
-      {
-       "text": "layout",
-       "at": "C′",
        "head": false
       }
      ]
@@ -39555,8 +41043,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "A commit can't be changed. Amend makes a new commit, C′, with the fix and the same parent, and moves main to it. layout still points at the old C, which is why both show. Choice B comes from thinking other branches follow the amended commit. Choice C comes from thinking amend adds a new commit on top. Choice D comes from thinking amend undoes the last commit. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
+   "answer": 1,
+   "explanation": "A commit can't be changed. Amend makes a new commit, C′, with the fix and the same parent, and moves main to it. layout still points at the old C, which is why both show. Choice A comes from thinking other branches follow the amended commit. Choice C comes from thinking amend adds a new commit on top. Choice D comes from thinking amend undoes the last commit. In GitHub Desktop, git commit --amend is History, right-click the last commit, Amend commit.",
    "moral": "Amend replaces the last commit with a new one; it never edits a commit.",
    "difficultyInputs": {
     "level": 2,
@@ -39888,8 +41376,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after A; main at D, login at C; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after A, C′ after D; main at C′, login at C; HEAD on main",
-    "A first, B after A, C after B, D after A, M after D and C; main at M, login at C; HEAD on main",
     "A first, B after A, C after B, D after A, B′ after D; main at B′, login at C; HEAD on main",
+    "A first, B after A, C after B, D after A, M after D and C; main at M, login at C; HEAD on main",
     "A first, B after D, C after A, D after A; main at B, login at C; HEAD on main"
    ],
    "pictures": [
@@ -39975,7 +41463,7 @@ window.GITFABLES_BANK = {
        "y": 0
       },
       {
-       "id": "M",
+       "id": "B′",
        "x": 4,
        "y": 0
       }
@@ -39995,17 +41483,13 @@ window.GITFABLES_BANK = {
       ],
       [
        "D",
-       "M"
-      ],
-      [
-       "C",
-       "M"
+       "B′"
       ]
      ],
      "tags": [
       {
        "text": "main",
-       "at": "M",
+       "at": "B′",
        "head": true
       },
       {
@@ -40038,7 +41522,7 @@ window.GITFABLES_BANK = {
        "y": 0
       },
       {
-       "id": "B′",
+       "id": "M",
        "x": 4,
        "y": 0
       }
@@ -40058,13 +41542,17 @@ window.GITFABLES_BANK = {
       ],
       [
        "D",
-       "B′"
+       "M"
+      ],
+      [
+       "C",
+       "M"
       ]
      ],
      "tags": [
       {
        "text": "main",
-       "at": "B′",
+       "at": "M",
        "head": true
       },
       {
@@ -40125,8 +41613,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on login, and nothing else comes along. Choice A comes from thinking cherry-pick takes the branch's latest commit. Choice B comes from thinking cherry-pick brings the whole branch. Choice D comes from thinking cherry-pick moves the commit off its branch. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
+   "answer": 1,
+   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on login, and nothing else comes along. Choice A comes from thinking cherry-pick takes the branch's latest commit. Choice C comes from thinking cherry-pick brings the whole branch. Choice D comes from thinking cherry-pick moves the commit off its branch. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
    "moral": "Cherry-pick copies one commit; the original stays where it was.",
    "difficultyInputs": {
     "level": 2,
@@ -40201,62 +41689,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after C; main at A, tests at D; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C; main at D, tests at D; HEAD on main",
     "A first, B after A, C after B, D after C, B′ after A; main at B′, tests at D; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D, tests at D; HEAD on main",
     "A first, B after A, C after B, D after C, D′ after A; main at D′, tests at D; HEAD on main",
     "A first, B after A, C after A, D after C; main at B, tests at D; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D",
-       "head": true
-      },
-      {
-       "text": "tests",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -40307,6 +41745,56 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "B′",
+       "head": true
+      },
+      {
+       "text": "tests",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
        "head": true
       },
       {
@@ -40426,8 +41914,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on tests, and nothing else comes along. Choice A comes from thinking cherry-pick brings the whole branch. Choice C comes from thinking cherry-pick takes the branch's latest commit. Choice D comes from thinking cherry-pick moves the commit off its branch. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
+   "answer": 0,
+   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on tests, and nothing else comes along. Choice B comes from thinking cherry-pick brings the whole branch. Choice C comes from thinking cherry-pick takes the branch's latest commit. Choice D comes from thinking cherry-pick moves the commit off its branch. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
    "moral": "Cherry-pick copies one commit; the original stays where it was.",
    "difficultyInputs": {
     "level": 2,
@@ -40504,8 +41992,8 @@ window.GITFABLES_BANK = {
    "choices": [
     "A first, B after A, C after B, D after C; main at D, fix at D; HEAD on main",
     "A first, B after A, C after A, D after C; main at B, fix at D; HEAD on main",
-    "A first, B after A, C after B, D after C, D′ after A; main at D′, fix at D; HEAD on main",
-    "A first, B after A, C after B, D after C, B′ after A; main at B′, fix at D; HEAD on main"
+    "A first, B after A, C after B, D after C, B′ after A; main at B′, fix at D; HEAD on main",
+    "A first, B after A, C after B, D after C, D′ after A; main at D′, fix at D; HEAD on main"
    ],
    "pictures": [
     {
@@ -40621,65 +42109,6 @@ window.GITFABLES_BANK = {
        "y": 1
       },
       {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "D′",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "A",
-       "D′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "D′",
-       "head": true
-      },
-      {
-       "text": "fix",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 1
-      },
-      {
        "id": "B′",
        "x": 2,
        "y": 0
@@ -40725,10 +42154,69 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "D′",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "D′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D′",
+       "head": true
+      },
+      {
+       "text": "fix",
+       "at": "D",
+       "head": false
+      }
+     ]
     }
    ],
-   "answer": 3,
-   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on fix, and nothing else comes along. Choice A comes from thinking cherry-pick brings the whole branch. Choice B comes from thinking cherry-pick moves the commit off its branch. Choice C comes from thinking cherry-pick takes the branch's latest commit. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
+   "answer": 2,
+   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on fix, and nothing else comes along. Choice A comes from thinking cherry-pick brings the whole branch. Choice B comes from thinking cherry-pick moves the commit off its branch. Choice D comes from thinking cherry-pick takes the branch's latest commit. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
    "moral": "Cherry-pick copies one commit; the original stays where it was.",
    "difficultyInputs": {
     "level": 2,
@@ -41158,80 +42646,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after C, E after A; main at E, docs at D; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C, E after A, B′ after E; main at B′, docs at D; HEAD on main",
     "A first, B after E, C after A, D after C, E after A; main at B, docs at D; HEAD on main",
     "A first, B after A, C after B, D after C, E after A, M after E and D; main at M, docs at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E after A, B′ after E; main at B′, docs at D; HEAD on main",
     "A first, B after A, C after B, D after C, E after A, D′ after E; main at D′, docs at D; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 1
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 1
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      },
-      {
-       "id": "B′",
-       "x": 5,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "A",
-       "E"
-      ],
-      [
-       "E",
-       "B′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "B′",
-       "head": true
-      },
-      {
-       "text": "docs",
-       "at": "D",
-       "head": false
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -41391,6 +42811,74 @@ window.GITFABLES_BANK = {
        "y": 0
       },
       {
+       "id": "B′",
+       "x": 5,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "B′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B′",
+       "head": true
+      },
+      {
+       "text": "docs",
+       "at": "D",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      },
+      {
        "id": "D′",
        "x": 5,
        "y": 0
@@ -41432,8 +42920,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on docs, and nothing else comes along. Choice B comes from thinking cherry-pick moves the commit off its branch. Choice C comes from thinking cherry-pick brings the whole branch. Choice D comes from thinking cherry-pick takes the branch's latest commit. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
+   "answer": 2,
+   "explanation": "git cherry-pick B makes a new commit on main with the same change as B: a copy, B′, with a new parent and so a new hash. B itself stays on docs, and nothing else comes along. Choice A comes from thinking cherry-pick moves the commit off its branch. Choice B comes from thinking cherry-pick brings the whole branch. Choice D comes from thinking cherry-pick takes the branch's latest commit. In GitHub Desktop, git cherry-pick is History, right-click the commit, Cherry-pick commit.",
    "moral": "Cherry-pick copies one commit; the original stays where it was.",
    "difficultyInputs": {
     "level": 2,
@@ -42734,9 +44222,9 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after C, E after B; main at E, theme at D; HEAD on theme",
    "choices": [
     "A first, B after A, E after B, C after E, D after C; main at E, theme at D; HEAD on theme",
-    "A first, B after A, E after B, C′ after E, D′ after C′; main at E, theme at D′; HEAD on theme",
     "A first, B after A, E after B, C′ after E, D′ after C′; main at D′, theme at D′; HEAD on theme",
-    "A first, B after A, C after B, D after C, E after B, M after D and E; main at E, theme at M; HEAD on theme"
+    "A first, B after A, C after B, D after C, E after B, M after D and E; main at E, theme at M; HEAD on theme",
+    "A first, B after A, E after B, C′ after E, D′ after C′; main at E, theme at D′; HEAD on theme"
    ],
    "pictures": [
     {
@@ -42794,65 +44282,6 @@ window.GITFABLES_BANK = {
       {
        "text": "theme",
        "at": "D",
-       "head": true
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "E",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "C′",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "D′",
-       "x": 4,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "E"
-      ],
-      [
-       "E",
-       "C′"
-      ],
-      [
-       "C′",
-       "D′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
-       "head": false
-      },
-      {
-       "text": "theme",
-       "at": "D′",
        "head": true
       }
      ]
@@ -42987,10 +44416,69 @@ window.GITFABLES_BANK = {
        "head": true
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "D′",
+       "x": 4,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "E",
+       "C′"
+      ],
+      [
+       "C′",
+       "D′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
+       "head": false
+      },
+      {
+       "text": "theme",
+       "at": "D′",
+       "head": true
+      }
+     ]
     }
    ],
-   "answer": 1,
-   "explanation": "Rebase replays theme's own commits, C and D, on top of main's tip E. Each replay is a new commit (C′ and D′) with a new parent and hash, and theme moves to the last one. The originals are no longer on any branch. main does not move. Choice A comes from thinking rebase moves the original commits rather than copying them. Choice C comes from thinking rebase moves main too. Choice D comes from thinking rebase is a merge. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
+   "answer": 3,
+   "explanation": "Rebase replays theme's own commits, C and D, on top of main's tip E. Each replay is a new commit (C′ and D′) with a new parent and hash, and theme moves to the last one. The originals are no longer on any branch. main does not move. Choice A comes from thinking rebase moves the original commits rather than copying them. Choice B comes from thinking rebase moves main too. Choice C comes from thinking rebase is a merge. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
    "moral": "Rebase copies your commits onto a new base: new commits, a straight line.",
    "difficultyInputs": {
     "level": 3,
@@ -43074,71 +44562,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after C, E after B; main at E, layout at D; HEAD on layout",
    "choices": [
-    "A first, B after A, E after B, C′ after E, D′ after C′; main at E, layout at D′; HEAD on layout",
     "A first, B after A, C after B, D after C, E after B; main at E, layout at D; HEAD on layout",
+    "A first, B after A, E after B, C′ after E, D′ after C′; main at E, layout at D′; HEAD on layout",
     "A first, B after A, C after B, D after C, E after B, M after D and E; main at E, layout at M; HEAD on layout",
     "A first, B after A, E after B, C after E, D after C; main at E, layout at D; HEAD on layout"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "E",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "C′",
-       "x": 3,
-       "y": 1
-      },
-      {
-       "id": "D′",
-       "x": 4,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "E"
-      ],
-      [
-       "E",
-       "C′"
-      ],
-      [
-       "C′",
-       "D′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E",
-       "head": false
-      },
-      {
-       "text": "layout",
-       "at": "D′",
-       "head": true
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -43194,6 +44623,65 @@ window.GITFABLES_BANK = {
       {
        "text": "layout",
        "at": "D",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "E",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "D′",
+       "x": 4,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "E",
+       "C′"
+      ],
+      [
+       "C′",
+       "D′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E",
+       "head": false
+      },
+      {
+       "text": "layout",
+       "at": "D′",
        "head": true
       }
      ]
@@ -43330,8 +44818,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "Rebase replays layout's own commits, C and D, on top of main's tip E. Each replay is a new commit (C′ and D′) with a new parent and hash, and layout moves to the last one. The originals are no longer on any branch. main does not move. Choice B comes from thinking rebase changes nothing. Choice C comes from thinking rebase is a merge. Choice D comes from thinking rebase moves the original commits rather than copying them. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
+   "answer": 1,
+   "explanation": "Rebase replays layout's own commits, C and D, on top of main's tip E. Each replay is a new commit (C′ and D′) with a new parent and hash, and layout moves to the last one. The originals are no longer on any branch. main does not move. Choice A comes from thinking rebase changes nothing. Choice C comes from thinking rebase is a merge. Choice D comes from thinking rebase moves the original commits rather than copying them. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
    "moral": "Rebase copies your commits onto a new base: new commits, a straight line.",
    "difficultyInputs": {
     "level": 3,
@@ -43415,12 +44903,71 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after B, E after D; main at E, search at C; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after B, E after D, M after E and C; main at M, search at C; HEAD on main",
     "A first, B after A, C after B, D′ after C, E′ after D′; main at E′, search at C; HEAD on main",
+    "A first, B after A, C after B, D after B, E after D, M after E and C; main at M, search at C; HEAD on main",
     "A first, B after A, C after B, D′ after C, E′ after D′; main at E′, search at E′; HEAD on main",
     "A first, B after A, D after B, E after D, C′ after E; main at E, search at C′; HEAD on main"
    ],
    "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D′",
+       "x": 3,
+       "y": 0
+      },
+      {
+       "id": "E′",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D′"
+      ],
+      [
+       "D′",
+       "E′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E′",
+       "head": true
+      },
+      {
+       "text": "search",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
     {
      "nodes": [
       {
@@ -43484,65 +45031,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "M",
-       "head": true
-      },
-      {
-       "text": "search",
-       "at": "C",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D′",
-       "x": 3,
-       "y": 0
-      },
-      {
-       "id": "E′",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D′"
-      ],
-      [
-       "D′",
-       "E′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E′",
        "head": true
       },
       {
@@ -43671,8 +45159,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "Rebase always moves the branch you are on. On main, git rebase search replays main's own commits, D and E, on top of search's tip C, as D′ and E′. search does not move. (Rebasing a shared main like this rewrites history others have.) Choice A comes from thinking rebase is a merge. Choice C comes from thinking rebase moves the other branch too. Choice D comes from thinking rebase moves the other branch onto yours. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
+   "answer": 0,
+   "explanation": "Rebase always moves the branch you are on. On main, git rebase search replays main's own commits, D and E, on top of search's tip C, as D′ and E′. search does not move. (Rebasing a shared main like this rewrites history others have.) Choice B comes from thinking rebase is a merge. Choice C comes from thinking rebase moves the other branch too. Choice D comes from thinking rebase moves the other branch onto yours. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
    "moral": "Rebase moves the current branch onto the one you name, never the other way.",
    "difficultyInputs": {
     "level": 3,
@@ -43757,8 +45245,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after C, E after B; main at E, login at D; HEAD on main",
    "choices": [
     "A first, B after A, E after B, C′ after E, D′ after C′; main at E, login at D′; HEAD on main",
-    "A first, B after A, C after B, D after C, E′ after D; main at E′, login at E′; HEAD on main",
     "A first, B after A, C after B, D after C, E′ after D; main at E′, login at D; HEAD on main",
+    "A first, B after A, C after B, D after C, E′ after D; main at E′, login at E′; HEAD on main",
     "A first, B after A, C after B, D after C, E after B, M after E and D; main at M, login at D; HEAD on main"
    ],
    "pictures": [
@@ -43875,7 +45363,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "login",
-       "at": "E′",
+       "at": "D",
        "head": false
       }
      ]
@@ -43934,7 +45422,7 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "login",
-       "at": "D",
+       "at": "E′",
        "head": false
       }
      ]
@@ -44012,8 +45500,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "Rebase always moves the branch you are on. On main, git rebase login replays main's own commits, E, on top of login's tip D, as E′. login does not move. (Rebasing a shared main like this rewrites history others have.) Choice A comes from thinking rebase moves the other branch onto yours. Choice B comes from thinking rebase moves the other branch too. Choice D comes from thinking rebase is a merge. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
+   "answer": 1,
+   "explanation": "Rebase always moves the branch you are on. On main, git rebase login replays main's own commits, E, on top of login's tip D, as E′. login does not move. (Rebasing a shared main like this rewrites history others have.) Choice A comes from thinking rebase moves the other branch onto yours. Choice C comes from thinking rebase moves the other branch too. Choice D comes from thinking rebase is a merge. In GitHub Desktop, git rebase is Branch > Rebase current branch.",
    "moral": "Rebase moves the current branch onto the one you name, never the other way.",
    "difficultyInputs": {
     "level": 3,
@@ -44787,13 +46275,13 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first; main at A, tests at A; HEAD on main",
    "choices": [
+    "Saved in the stash; your files are back to A",
     "In a new commit on main",
     "Pushed to origin",
-    "Saved in the stash; your files are back to A",
     "Gone for good"
    ],
-   "answer": 2,
-   "explanation": "git stash saves your uncommitted change in the stash (as a hidden commit that no branch points to) and puts your files back to the last commit, A. main does not move. git stash pop brings the change back. Choice A comes from thinking stash makes an ordinary commit on your branch. Choice B comes from thinking stash sends the change to the shared repository. Choice D comes from thinking stash throws the change away. In GitHub Desktop, git stash is Branch > Stash all changes.",
+   "answer": 0,
+   "explanation": "git stash saves your uncommitted change in the stash (as a hidden commit that no branch points to) and puts your files back to the last commit, A. main does not move. git stash pop brings the change back. Choice B comes from thinking stash makes an ordinary commit on your branch. Choice C comes from thinking stash sends the change to the shared repository. Choice D comes from thinking stash throws the change away. In GitHub Desktop, git stash is Branch > Stash all changes.",
    "moral": "The stash is a shelf beside your branches, not a commit on one.",
    "difficultyInputs": {
     "level": 2,
@@ -44851,12 +46339,12 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A; main at B, cleanup at B; HEAD on main",
    "choices": [
     "Pushed to origin",
-    "Saved in the stash; your files are back to B",
     "In a new commit on main",
+    "Saved in the stash; your files are back to B",
     "Gone for good"
    ],
-   "answer": 1,
-   "explanation": "git stash saves your uncommitted change in the stash (as a hidden commit that no branch points to) and puts your files back to the last commit, B. main does not move. git stash pop brings the change back. Choice A comes from thinking stash sends the change to the shared repository. Choice C comes from thinking stash makes an ordinary commit on your branch. Choice D comes from thinking stash throws the change away. In GitHub Desktop, git stash is Branch > Stash all changes.",
+   "answer": 2,
+   "explanation": "git stash saves your uncommitted change in the stash (as a hidden commit that no branch points to) and puts your files back to the last commit, B. main does not move. git stash pop brings the change back. Choice A comes from thinking stash sends the change to the shared repository. Choice B comes from thinking stash makes an ordinary commit on your branch. Choice D comes from thinking stash throws the change away. In GitHub Desktop, git stash is Branch > Stash all changes.",
    "moral": "The stash is a shelf beside your branches, not a commit on one.",
    "difficultyInputs": {
     "level": 2,
@@ -45045,11 +46533,11 @@ window.GITFABLES_BANK = {
    "choices": [
     "Pushed to origin",
     "Gone for good",
-    "In a new commit on main",
-    "Saved in the stash; your files are back to C"
+    "Saved in the stash; your files are back to C",
+    "In a new commit on main"
    ],
-   "answer": 3,
-   "explanation": "git stash saves your uncommitted change in the stash (as a hidden commit that no branch points to) and puts your files back to the last commit, C. main does not move. git stash pop brings the change back. Choice A comes from thinking stash sends the change to the shared repository. Choice B comes from thinking stash throws the change away. Choice C comes from thinking stash makes an ordinary commit on your branch. In GitHub Desktop, git stash is Branch > Stash all changes.",
+   "answer": 2,
+   "explanation": "git stash saves your uncommitted change in the stash (as a hidden commit that no branch points to) and puts your files back to the last commit, C. main does not move. git stash pop brings the change back. Choice A comes from thinking stash sends the change to the shared repository. Choice B comes from thinking stash throws the change away. Choice D comes from thinking stash makes an ordinary commit on your branch. In GitHub Desktop, git stash is Branch > Stash all changes.",
    "moral": "The stash is a shelf beside your branches, not a commit on one.",
    "difficultyInputs": {
     "level": 2,
@@ -45298,12 +46786,44 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A; main at B, cleanup at A; HEAD on main",
    "choices": [
-    "A first, B after A, R after B; main at R, cleanup at A; HEAD on main",
     "A first, R after A; main at R, cleanup at A; HEAD on main",
+    "A first, B after A, R after B; main at R, cleanup at A; HEAD on main",
     "A first, B after A; main at A, cleanup at A; HEAD on main",
     "A first; main at A, cleanup at A; HEAD on main"
    ],
    "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "R",
+       "x": 1,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "R"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "R",
+       "head": true
+      },
+      {
+       "text": "cleanup",
+       "at": "A",
+       "head": false
+      }
+     ]
+    },
     {
      "nodes": [
       {
@@ -45329,38 +46849,6 @@ window.GITFABLES_BANK = {
       ],
       [
        "B",
-       "R"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "R",
-       "head": true
-      },
-      {
-       "text": "cleanup",
-       "at": "A",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "R",
-       "x": 1,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
        "R"
       ]
      ],
@@ -45432,8 +46920,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 0,
-   "explanation": "Revert adds a new commit, R, that undoes B's change. B stays in the history, so nothing anyone else has is rewritten. That makes revert the safe undo for work already shared. Choice B comes from thinking revert replaces the bad commit. Choice C comes from thinking revert just moves the branch back. Choice D comes from thinking revert deletes the commit. In GitHub Desktop, git revert is History, right-click the commit, Revert changes in commit.",
+   "answer": 1,
+   "explanation": "Revert adds a new commit, R, that undoes B's change. B stays in the history, so nothing anyone else has is rewritten. That makes revert the safe undo for work already shared. Choice A comes from thinking revert replaces the bad commit. Choice C comes from thinking revert just moves the branch back. Choice D comes from thinking revert deletes the commit. In GitHub Desktop, git revert is History, right-click the commit, Revert changes in commit.",
    "moral": "Revert undoes a change by adding a commit; history only grows.",
    "difficultyInputs": {
     "level": 3,
@@ -45708,8 +47196,8 @@ window.GITFABLES_BANK = {
    "choices": [
     "A first, B after A; main at B, theme at B; HEAD on main",
     "A first, B after A, R after B; main at R, theme at B; HEAD on main",
-    "A first, B after A, C after B; main at B, theme at B; HEAD on main",
-    "A first, B after A, C after B, R after C; main at R, theme at B; HEAD on main"
+    "A first, B after A, C after B, R after C; main at R, theme at B; HEAD on main",
+    "A first, B after A, C after B; main at B, theme at B; HEAD on main"
    ],
    "pictures": [
     {
@@ -45800,47 +47288,6 @@ window.GITFABLES_BANK = {
       {
        "id": "C",
        "x": 2,
-       "y": 1
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "B",
-       "head": true
-      },
-      {
-       "text": "theme",
-       "at": "B",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
        "y": 0
       },
       {
@@ -45875,10 +47322,51 @@ window.GITFABLES_BANK = {
        "head": false
       }
      ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": true
+      },
+      {
+       "text": "theme",
+       "at": "B",
+       "head": false
+      }
+     ]
     }
    ],
-   "answer": 3,
-   "explanation": "Revert adds a new commit, R, that undoes C's change. C stays in the history, so nothing anyone else has is rewritten. That makes revert the safe undo for work already shared. Choice A comes from thinking revert deletes the commit. Choice B comes from thinking revert replaces the bad commit. Choice C comes from thinking revert just moves the branch back. In GitHub Desktop, git revert is History, right-click the commit, Revert changes in commit.",
+   "answer": 2,
+   "explanation": "Revert adds a new commit, R, that undoes C's change. C stays in the history, so nothing anyone else has is rewritten. That makes revert the safe undo for work already shared. Choice A comes from thinking revert deletes the commit. Choice B comes from thinking revert replaces the bad commit. Choice D comes from thinking revert just moves the branch back. In GitHub Desktop, git revert is History, right-click the commit, Revert changes in commit.",
    "moral": "Revert undoes a change by adding a commit; history only grows.",
    "difficultyInputs": {
     "level": 3,
@@ -45941,8 +47429,8 @@ window.GITFABLES_BANK = {
    "choices": [
     "A first, B after A, C after B; main at B; HEAD on main",
     "A first, B after A; main at B; HEAD on main",
-    "A first, B after A, C after B, R after C; main at R; HEAD on main",
-    "A first, B after A, R after B; main at R; HEAD on main"
+    "A first, B after A, R after B; main at R; HEAD on main",
+    "A first, B after A, C after B, R after C; main at R; HEAD on main"
    ],
    "pictures": [
     {
@@ -46021,6 +47509,42 @@ window.GITFABLES_BANK = {
        "y": 0
       },
       {
+       "id": "R",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "R"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "R",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
        "id": "C",
        "x": 2,
        "y": 0
@@ -46052,46 +47576,10 @@ window.GITFABLES_BANK = {
        "head": true
       }
      ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "R",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "R"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "R",
-       "head": true
-      }
-     ]
     }
    ],
-   "answer": 2,
-   "explanation": "Revert adds a new commit, R, that undoes C's change. C stays in the history, so nothing anyone else has is rewritten. That makes revert the safe undo for work already shared. Choice A comes from thinking revert just moves the branch back. Choice B comes from thinking revert deletes the commit. Choice D comes from thinking revert replaces the bad commit. In GitHub Desktop, git revert is History, right-click the commit, Revert changes in commit.",
+   "answer": 3,
+   "explanation": "Revert adds a new commit, R, that undoes C's change. C stays in the history, so nothing anyone else has is rewritten. That makes revert the safe undo for work already shared. Choice A comes from thinking revert just moves the branch back. Choice B comes from thinking revert deletes the commit. Choice C comes from thinking revert replaces the bad commit. In GitHub Desktop, git revert is History, right-click the commit, Revert changes in commit.",
    "moral": "Revert undoes a change by adding a commit; history only grows.",
    "difficultyInputs": {
     "level": 3,
@@ -46756,8 +48244,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after C; main at D, login at D; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C, R after D; main at R, login at D; HEAD on main",
-    "A first, B after A, C after B, D after C; main at C, login at D; HEAD on main",
     "A first, B after A, C after B; main at C, login at C; HEAD on main",
+    "A first, B after A, C after B, D after C; main at C, login at D; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, login at D; HEAD detached at C"
    ],
    "pictures": [
@@ -46836,6 +48324,47 @@ window.GITFABLES_BANK = {
        "id": "C",
        "x": 2,
        "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "C",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
       },
       {
        "id": "D",
@@ -46866,47 +48395,6 @@ window.GITFABLES_BANK = {
       {
        "text": "login",
        "at": "D",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C",
-       "head": true
-      },
-      {
-       "text": "login",
-       "at": "C",
        "head": false
       }
      ]
@@ -46967,8 +48455,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "HEAD~1 is the commit 1 step back from HEAD: C. reset --hard moves main there and resets your files. D is no longer on main, but login still points at D, so it shows. Choice A comes from thinking reset adds an undo commit. Choice C comes from thinking reset removes the commits from every branch. Choice D comes from thinking reset moves HEAD but not the branch.",
+   "answer": 2,
+   "explanation": "HEAD~1 is the commit 1 step back from HEAD: C. reset --hard moves main there and resets your files. D is no longer on main, but login still points at D, so it shows. Choice A comes from thinking reset adds an undo commit. Choice B comes from thinking reset removes the commits from every branch. Choice D comes from thinking reset moves HEAD but not the branch.",
    "moral": "Reset moves the current branch; other branches keep what they point at.",
    "difficultyInputs": {
     "level": 3,
@@ -47531,12 +49019,12 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after C; main at B, theme at D; HEAD on main",
    "choices": [
     "Still on theme, which is hidden",
-    "Kept, because they are on main",
     "Still there, on no branch; the reflog can find them",
+    "Kept, because they are on main",
     "Deleted along with the branch"
    ],
-   "answer": 2,
-   "explanation": "Deleting a branch deletes only the pointer. C and D still exist, but no branch reaches them, so they vanish from the picture. git keeps unreachable commits for a while (30 days by default), and git reflog lists them, so git branch theme followed by the last one's hash brings them back. Choice A comes from thinking -D only hides the branch. Choice B comes from thinking a branch's commits are already on main. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
+   "answer": 1,
+   "explanation": "Deleting a branch deletes only the pointer. C and D still exist, but no branch reaches them, so they vanish from the picture. git keeps unreachable commits for a while (30 days by default), and git reflog lists them, so git branch theme followed by the last one's hash brings them back. Choice A comes from thinking -D only hides the branch. Choice C comes from thinking a branch's commits are already on main. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
    "moral": "Deleting a branch deletes a name, not the commits; the reflog remembers.",
    "difficultyInputs": {
     "level": 3,
@@ -47976,12 +49464,12 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after C, E after D; main at B, docs at E; HEAD on main",
    "choices": [
     "Kept, because they are on main",
-    "Still there, on no branch; the reflog can find them",
     "Still on docs, which is hidden",
+    "Still there, on no branch; the reflog can find them",
     "Deleted along with the branch"
    ],
-   "answer": 1,
-   "explanation": "Deleting a branch deletes only the pointer. C, D and E still exist, but no branch reaches them, so they vanish from the picture. git keeps unreachable commits for a while (30 days by default), and git reflog lists them, so git branch docs followed by the last one's hash brings them back. Choice A comes from thinking a branch's commits are already on main. Choice C comes from thinking -D only hides the branch. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
+   "answer": 2,
+   "explanation": "Deleting a branch deletes only the pointer. C, D and E still exist, but no branch reaches them, so they vanish from the picture. git keeps unreachable commits for a while (30 days by default), and git reflog lists them, so git branch docs followed by the last one's hash brings them back. Choice A comes from thinking a branch's commits are already on main. Choice B comes from thinking -D only hides the branch. Choice D comes from thinking a deleted branch deletes its commits. In GitHub Desktop, deleting a branch is Branch > Delete.",
    "moral": "Deleting a branch deletes a name, not the commits; the reflog remembers.",
    "difficultyInputs": {
     "level": 3,
@@ -48053,75 +49541,12 @@ window.GITFABLES_BANK = {
    },
    "beforeText": "A first, B after A, C after B, D after C; main at D; HEAD on main",
    "choices": [
-    "A first, B after A, C after B, D after C, E after D, F after E; main at F; HEAD on main",
     "A first, B after A, C after B, D after C, E after C, F after E; main at D; HEAD detached at F",
+    "A first, B after A, C after B, D after C, E after D, F after E; main at F; HEAD on main",
     "A first, B after A, C after B, D after C, E after C, F after E; main at D; HEAD on main",
     "A first, B after A, C after B, E after C, F after E; main at F; HEAD on main"
    ],
    "pictures": [
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      },
-      {
-       "id": "E",
-       "x": 4,
-       "y": 0
-      },
-      {
-       "id": "F",
-       "x": 5,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "D",
-       "E"
-      ],
-      [
-       "E",
-       "F"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "F",
-       "head": true
-      }
-     ]
-    },
     {
      "nodes": [
       {
@@ -48185,6 +49610,69 @@ window.GITFABLES_BANK = {
       },
       {
        "text": "HEAD",
+       "at": "F",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      },
+      {
+       "id": "E",
+       "x": 4,
+       "y": 0
+      },
+      {
+       "id": "F",
+       "x": 5,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
        "at": "F",
        "head": true
       }
@@ -48308,8 +49796,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "Checking out a commit rather than a branch puts HEAD directly on C: a \"detached HEAD\". The new commits E and F follow C, and HEAD moves along, but no branch does. main stays at D. Make a branch (git switch -c) before you leave, or they will be hard to find. Choice A comes from thinking the commit lands on the end of main as usual. Choice C comes from thinking HEAD is still on main. Choice D comes from thinking checking out an old commit rewinds main. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "answer": 0,
+   "explanation": "Checking out a commit rather than a branch puts HEAD directly on C: a \"detached HEAD\". The new commits E and F follow C, and HEAD moves along, but no branch does. main stays at D. Make a branch (git switch -c) before you leave, or they will be hard to find. Choice B comes from thinking the commit lands on the end of main as usual. Choice C comes from thinking HEAD is still on main. Choice D comes from thinking checking out an old commit rewinds main. In GitHub Desktop, git commit is the Commit button under your changes.",
    "moral": "Detached HEAD means no branch is moving with you.",
    "difficultyInputs": {
     "level": 3,
@@ -50099,8 +51587,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, E after B; main at E, origin/main at B; HEAD on main",
    "choices": [
     "A first, B after A, C after B, D after C, E after D; main at E, origin/main at E; HEAD on main",
-    "A first, B after A, C after B, D after C, E′ after D; main at E′, origin/main at E′; HEAD on main",
     "A first, B after A, C after B, D after C, E after B, M after E and D; main at M, origin/main at M; HEAD on main",
+    "A first, B after A, C after B, D after C, E′ after D; main at E′, origin/main at E′; HEAD on main",
     "A first, B after A, C after B, D after C; main at D, origin/main at D; HEAD on main"
    ],
    "pictures": [
@@ -50159,65 +51647,6 @@ window.GITFABLES_BANK = {
       {
        "text": "origin/main",
        "at": "E",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "B",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "C",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 3,
-       "y": 0
-      },
-      {
-       "id": "E′",
-       "x": 4,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "B"
-      ],
-      [
-       "B",
-       "C"
-      ],
-      [
-       "C",
-       "D"
-      ],
-      [
-       "D",
-       "E′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "E′",
-       "head": true
-      },
-      {
-       "text": "origin/main",
-       "at": "E′",
        "head": false
       }
      ]
@@ -50315,6 +51744,65 @@ window.GITFABLES_BANK = {
        "id": "D",
        "x": 3,
        "y": 0
+      },
+      {
+       "id": "E′",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "E′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "E′",
+       "head": true
+      },
+      {
+       "text": "origin/main",
+       "at": "E′",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
       }
      ],
      "edges": [
@@ -50345,8 +51833,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 1,
-   "explanation": "git pull --rebase fetches C and D, then replays your E on top of D as E′: a straight line. Push then sends it, and origin/main moves to E′. Choice A comes from thinking rebase moves your original commits rather than copying them. Choice C comes from thinking pull --rebase makes a merge commit like pull. Choice D comes from thinking a pull replaces your commits with your teammate's. In GitHub Desktop, git push is Push origin.",
+   "answer": 2,
+   "explanation": "git pull --rebase fetches C and D, then replays your E on top of D as E′: a straight line. Push then sends it, and origin/main moves to E′. Choice A comes from thinking rebase moves your original commits rather than copying them. Choice B comes from thinking pull --rebase makes a merge commit like pull. Choice D comes from thinking a pull replaces your commits with your teammate's. In GitHub Desktop, git push is Push origin.",
    "moral": "pull --rebase keeps shared history in one line by copying your local commits.",
    "difficultyInputs": {
     "level": 4,
@@ -50424,8 +51912,8 @@ window.GITFABLES_BANK = {
    "beforeText": "A first, B after A, C after B, D after A; main at D, search at C; HEAD on search",
    "choices": [
     "A first, D after A, B′ after D, C′ after B′, M after C′ and C, B after A, C after B; main at M, search at C′; HEAD on main",
-    "A first, D after A, B′ after D, C′ after B′, M after D and C′; main at M, search at C′; HEAD on main",
     "A first, D after A, B′ after D, C′ after B′; main at C′, search at C′; HEAD on main",
+    "A first, D after A, B′ after D, C′ after B′, M after D and C′; main at M, search at C′; HEAD on main",
     "A first, B after A, C after B, D after A, M after C and D; main at M, search at M; HEAD on main"
    ],
    "pictures": [
@@ -50525,6 +52013,56 @@ window.GITFABLES_BANK = {
       {
        "id": "B′",
        "x": 2,
+       "y": 0
+      },
+      {
+       "id": "C′",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "D"
+      ],
+      [
+       "D",
+       "B′"
+      ],
+      [
+       "B′",
+       "C′"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C′",
+       "head": true
+      },
+      {
+       "text": "search",
+       "at": "C′",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "B′",
+       "x": 2,
        "y": 1
       },
       {
@@ -50564,56 +52102,6 @@ window.GITFABLES_BANK = {
       {
        "text": "main",
        "at": "M",
-       "head": true
-      },
-      {
-       "text": "search",
-       "at": "C′",
-       "head": false
-      }
-     ]
-    },
-    {
-     "nodes": [
-      {
-       "id": "A",
-       "x": 0,
-       "y": 0
-      },
-      {
-       "id": "D",
-       "x": 1,
-       "y": 0
-      },
-      {
-       "id": "B′",
-       "x": 2,
-       "y": 0
-      },
-      {
-       "id": "C′",
-       "x": 3,
-       "y": 0
-      }
-     ],
-     "edges": [
-      [
-       "A",
-       "D"
-      ],
-      [
-       "D",
-       "B′"
-      ],
-      [
-       "B′",
-       "C′"
-      ]
-     ],
-     "tags": [
-      {
-       "text": "main",
-       "at": "C′",
        "head": true
       },
       {
@@ -50687,8 +52175,8 @@ window.GITFABLES_BANK = {
      ]
     }
    ],
-   "answer": 2,
-   "explanation": "The rebase copies B and C onto D as B′ and C′. Now main is simply behind search, so the merge fast-forwards main to C′: one straight line, no merge commit. Choice A comes from thinking the merge brings back the old commits too. Choice B comes from thinking every merge makes a merge commit. Choice D comes from thinking rebase is a merge. In GitHub Desktop, git rebase is Branch > Rebase current branch; git switch is choosing the branch from the Current branch menu; git merge is Branch > Merge into current branch.",
+   "answer": 1,
+   "explanation": "The rebase copies B and C onto D as B′ and C′. Now main is simply behind search, so the merge fast-forwards main to C′: one straight line, no merge commit. Choice A comes from thinking the merge brings back the old commits too. Choice C comes from thinking every merge makes a merge commit. Choice D comes from thinking rebase is a merge. In GitHub Desktop, git rebase is Branch > Rebase current branch; git switch is choosing the branch from the Current branch menu; git merge is Branch > Merge into current branch.",
    "moral": "Rebase first, and the merge becomes a fast-forward.",
    "difficultyInputs": {
     "level": 4,
