@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GitFables review</title>
+  <style>
+    :root { --ink: #1c1917; --muted: #57534e; --line: #d6d3d1; --paper: #faf7f0; --surface: #fff; --good: #15803d; --accent: #3f5f8a; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #f5f5f4; --muted: #a8a29e; --line: #44403c; --paper: #14181d; --surface: #1c2128; --good: #4ade80; --accent: #a9c4ea; } }
+    body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; }
+    article { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--surface); }
+    h2 { margin: 0 0 4px; font-size: 1rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; }
+    ol { padding-left: 1.4em; }
+    pre { margin: 6px 0; padding: 6px 10px; background: var(--paper); border-radius: 6px; }
+    li.answer { color: var(--good); font-weight: 600; }
+    label { display: inline-flex; gap: 6px; align-items: center; margin-right: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>GitFables: puzzles to review</h1>
+  <p>Every puzzle in the bank, with its answer marked and its explanation. This page is for review on this Mac only; the publish step does not copy it to the site. To change a puzzle, change its template in <code>tools/templates.js</code> and rebuild the bank.</p>
+  <p>
+    <label>Show <select id="track"><option value="daily">daily puzzles</option><option value="unlimited">Unlimited puzzles</option><option value="first">one of each template</option></select></label>
+  </p>
+  <div id="list"></div>
+</main>
+<script src="puzzles/bank.js"></script>
+<script>
+  (function () {
+    const bank = window.GITFABLES_BANK;
+    const text = (tag, t, cls) => { const n = document.createElement(tag); n.textContent = t; if (cls) n.className = cls; return n; };
+    function items(track) {
+      const daily = bank.daily.map((q) => ({ q, where: `${q.date} (${q.capstone ? 'Sunday capstone' : `level ${q.level}`})` }));
+      const unlimited = bank.unlimited.map((q) => ({ q, where: `Unlimited, level ${q.level}` }));
+      if (track === 'daily') return daily;
+      if (track === 'unlimited') return unlimited;
+      const seen = new Set();
+      return [...daily, ...unlimited].filter(({ q }) => !seen.has(q.template) && seen.add(q.template));
+    }
+    function draw() {
+      const list = document.getElementById('list');
+      list.replaceChildren();
+      const shown = items(document.getElementById('track').value);
+      list.append(text('p', `${shown.length} puzzles.`, 'meta'));
+      for (const { q, where } of shown) {
+        const a = document.createElement('article');
+        a.append(text('h2', `${q.id} · ${q.title}`), text('p', `${where} · ${q.concept} · template ${q.template}`, 'meta'), text('p', `History now: ${q.beforeText}`, 'meta'), q.commands.length ? text('pre', q.commands.join('\n')) : '', text('p', q.prompt));
+        const ol = document.createElement('ol');
+        ol.type = 'A';
+        q.choices.forEach((c, i) => { const li = text('li', c); if (i === q.answer) li.className = 'answer'; ol.append(li); });
+        a.append(ol, text('p', q.explanation), text('p', `Moral: ${q.moral}`, 'meta'));
+                list.append(a);
+      }
+    }
+    document.getElementById('track').addEventListener('change', draw);
+    draw();
+  })();
+</script>
+</body>
+</html>

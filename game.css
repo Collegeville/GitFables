@@ -1,0 +1,49 @@
+/* GitFables: the styles this game adds to FablesCore. */
+
+.gf-before { margin: 0 0 10px; padding: 8px 10px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.gf-before figcaption { font: 600 0.8rem/1.4 system-ui, sans-serif; color: var(--muted); }
+.gf-commands { margin: 0 0 10px; padding: 8px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); font: 0.9rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gf-prompt { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.55; }
+
+.gf-svg { display: block; width: 100%; height: auto; }
+.gf-edge { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+.gf-commit { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+.gf-label { font: 700 12px system-ui, sans-serif; fill: var(--ink); text-anchor: middle; }
+.gf-tag { fill: var(--surface); stroke: var(--muted); stroke-width: 1; }
+.gf-head { fill: var(--accent); stroke: var(--accent); }
+.gf-tagtext { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--ink); text-anchor: middle; }
+.gf-headtext { fill: var(--surface); }
+
+.gf-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gf-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  min-height: 3em;
+  height: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.gf-letter { font: 700 0.85rem/1.6 system-ui, sans-serif; color: var(--muted); }
+.gf-text { overflow-wrap: anywhere; }
+.gf-pic { display: block; min-width: 0; }
+.gf-option:hover:not(:disabled) { border-color: var(--accent); }
+.gf-option:disabled { cursor: default; }
+.gf-option.tried { opacity: 0.55; }
+.gf-option.tried .gf-text { text-decoration: line-through; }
+.gf-option.is-answer { border: 2px solid var(--good); background: var(--good-soft); opacity: 1; }
+.gf-option.is-answer .gf-text { text-decoration: none; }
+
+@media (max-width: 480px) {
+  .gf-options { grid-template-columns: 1fr; }
+  .gf-pictures .gf-pic { max-width: 340px; }
+  .gf-option { padding: 8px; gap: 6px; }
+}
