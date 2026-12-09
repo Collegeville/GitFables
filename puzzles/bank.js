@@ -25160,6 +25160,494 @@ window.GITFABLES_BANK = {
    "date": "2027-03-14",
    "serial": 96,
    "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0097",
+   "template": "commit-moves",
+   "concept": "pointers",
+   "level": 1,
+   "title": "A new commit",
+   "kind": "graph",
+   "prompt": "You are on main. Which picture shows the history after this commit?",
+   "commands": [
+    "git commit -m \"D\""
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "C",
+      "x": 2,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "C",
+      "head": true
+     }
+    ]
+   },
+   "beforeText": "A first, B after A, C after B; main at C; HEAD on main",
+   "choices": [
+    "A first, B after A, C after B, D after C; main at D; HEAD on main",
+    "A first, B after A, C after B, D after C; main at C; HEAD on main",
+    "A first, B after A, D after B; main at D; HEAD on main",
+    "A first, B after A, C after B, D after C; main at D; HEAD detached at C"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "D",
+       "x": 3,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "D",
+       "head": false
+      },
+      {
+       "text": "HEAD",
+       "at": "C",
+       "head": true
+      }
+     ]
+    }
+   ],
+   "answer": 0,
+   "explanation": "A branch is a pointer to one commit. Committing on main makes D, whose parent is C, and moves main (and HEAD with it) forward to D. Choice B comes from thinking a commit leaves the branch where it was. Choice C comes from thinking a new commit replaces the last one. Choice D comes from thinking HEAD stays on the old commit. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "moral": "A commit moves the current branch forward, and only that branch.",
+   "difficultyInputs": {
+    "level": 1,
+    "steps": 1,
+    "size": 3
+   },
+   "difficulty": 3.25,
+   "seed": "w0-0:0",
+   "capstone": false,
+   "date": "2027-03-22",
+   "serial": 97,
+   "puzzleVersion": 1
+  },
+  {
+   "id": "gf-d-0098",
+   "template": "branch-no-switch",
+   "concept": "pointers",
+   "level": 1,
+   "title": "Branch, then commit",
+   "kind": "graph",
+   "prompt": "You are on main. Which picture shows the history after these two commands?",
+   "commands": [
+    "git branch login",
+    "git commit -m \"C\""
+   ],
+   "before": {
+    "nodes": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 0
+     }
+    ],
+    "edges": [
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "tags": [
+     {
+      "text": "main",
+      "at": "B",
+      "head": true
+     }
+    ]
+   },
+   "beforeText": "A first, B after A; main at B; HEAD on main",
+   "choices": [
+    "A first, B after A, C after B; main at B, login at C; HEAD on login",
+    "A first, B after A, C after B; main at C, login at B; HEAD on main",
+    "A first, B after A, C after B, A′ first, B′ after A′; main at C, login at B′; HEAD on main",
+    "A first, B after A, C after B; main at C, login at C; HEAD on main"
+   ],
+   "pictures": [
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 1
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "B",
+       "head": false
+      },
+      {
+       "text": "login",
+       "at": "C",
+       "head": true
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "B",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "A′",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "id": "B",
+       "x": 2,
+       "y": 0
+      },
+      {
+       "id": "B′",
+       "x": 3,
+       "y": 1
+      },
+      {
+       "id": "C",
+       "x": 4,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "A′",
+       "B′"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "B′",
+       "head": false
+      }
+     ]
+    },
+    {
+     "nodes": [
+      {
+       "id": "A",
+       "x": 0,
+       "y": 0
+      },
+      {
+       "id": "B",
+       "x": 1,
+       "y": 0
+      },
+      {
+       "id": "C",
+       "x": 2,
+       "y": 0
+      }
+     ],
+     "edges": [
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ]
+     ],
+     "tags": [
+      {
+       "text": "main",
+       "at": "C",
+       "head": true
+      },
+      {
+       "text": "login",
+       "at": "C",
+       "head": false
+      }
+     ]
+    }
+   ],
+   "answer": 1,
+   "explanation": "git branch login makes a new pointer at B, the commit you are on, and copies nothing. It does not switch to it: HEAD stays on main, so the commit C moves main and leaves login behind. Choice A comes from thinking git branch also switches to the new branch. Choice C comes from thinking a branch is a copy of the files. Choice D comes from thinking a new branch moves along with main. In GitHub Desktop, git commit is the Commit button under your changes.",
+   "moral": "A branch is a name for a commit, not a copy of the files.",
+   "difficultyInputs": {
+    "level": 1,
+    "steps": 2,
+    "size": 2
+   },
+   "difficulty": 3.5,
+   "seed": "w0-1:0",
+   "capstone": false,
+   "date": "2027-03-23",
+   "serial": 98,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [

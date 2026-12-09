@@ -27,6 +27,10 @@ const SEED = 'gitfables-v1';
 const LAUNCH_DAY = '2026-12-09';
 const FIRST_MONDAY = '2026-12-07';
 const WEEKS = 14;
+// The puzzles laid out before launch day are held, not dropped: each keeps its weekday and is played
+// in the first week after the launch bank (LAUNCH_WEEKS weeks) where its template is more than
+// REPEAT_AFTER_WEEKS weeks from its last daily use. Weeks added later go after the last held week.
+const LAUNCH_WEEKS = 14;
 const REPEAT_AFTER_WEEKS = 2;
 const WEEK_LEVELS = [1, 1, 2, 2, 3, 3];
 const UNLIMITED_PER_TEMPLATE = 5; // and one of each capstone
@@ -84,11 +88,28 @@ function build() {
   const { puzzles, rejected } = check(SEED, slots);
 
   const daily = [];
+  const held = [];
+  let shift = 0; // weeks after the launch bank start after the last held week
+  const weekOf = (date) => Math.floor((Fables.dayNumber(date) - Fables.dayNumber(FIRST_MONDAY)) / 7);
   weeks.forEach((wk, w) => {
     const made = puzzles.slice(w * 7, w * 7 + 7).map(clean);
     const week = made.map((p, i) => (i === 6 ? { ...p, capstone: true, level: 'capstone' } : { ...p, capstone: false }));
-    daily.push(...Fables.planWeek(week, Fables.addDays(FIRST_MONDAY, 7 * w)).filter((p) => p.date >= LAUNCH_DAY));
+    const laid = Fables.planWeek(week, Fables.addDays(FIRST_MONDAY, 7 * (w + shift)));
+    const launched = (p) => Fables.dayNumber(p.date) >= Fables.dayNumber(LAUNCH_DAY);
+    daily.push(...laid.filter(launched));
+    held.push(...laid.filter((p) => !launched(p)));
+    if (w === LAUNCH_WEEKS - 1) {
+      let last = LAUNCH_WEEKS;
+      for (const p of held) {
+        const used = daily.filter((q) => !q.capstone && q.template === p.template).map((q) => weekOf(q.date));
+        const k = Math.max(LAUNCH_WEEKS, ...used.map((u) => u + REPEAT_AFTER_WEEKS + 1));
+        daily.push({ ...p, date: Fables.addDays(p.date, 7 * k) });
+        last = Math.max(last, k);
+      }
+      shift = last - LAUNCH_WEEKS + 1;
+    }
   });
+  daily.sort((a, b) => Fables.dayNumber(a.date) - Fables.dayNumber(b.date));
   // Unlimited: by concept, then easiest first, so "next" climbs gently. Capstones are "mixed", level 3.
   const unlimited = puzzles.slice(dailyCount).map(clean).map((p) => (p.level === 4 ? { ...p, level: 3 } : p));
   unlimited.sort((a, b) => CONCEPT_ORDER.indexOf(a.concept) - CONCEPT_ORDER.indexOf(b.concept) || a.level - b.level || a.difficulty - b.difficulty);

@@ -24,12 +24,13 @@ test('the committed bank is exactly what the builder makes, every answer run thr
   assert.deepEqual(committed, JSON.parse(JSON.stringify(build().bank)));
 });
 
-test('the bank passes the core checks: launch week from Wednesday, 13 full weeks, and at least 100 Unlimited', () => {
+test('the bank passes the core checks: launch week from Wednesday, 13 full weeks, the two days before launch held for later weeks, and at least 100 Unlimited', () => {
   assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
   assert.equal(committed.daily[0].date, LAUNCH_DAY);
-  assert.equal(committed.daily.length, 5 + 91, 'Wednesday to Sunday, then 13 weeks');
+  assert.equal(committed.daily.length, 5 + 91 + 2, 'Wednesday to Sunday, then 13 weeks, then the held Monday and Tuesday');
   assert.equal(Fables.weekday(committed.daily[5].date), 1, 'the full weeks start on a Monday');
-  committed.daily.forEach((p, i) => assert.equal(p.date, Fables.addDays(LAUNCH_DAY, i), `${p.id} date`));
+  committed.daily.slice(0, 96).forEach((p, i) => assert.equal(p.date, Fables.addDays(LAUNCH_DAY, i), `${p.id} date`));
+  committed.daily.slice(96).forEach((p) => assert.ok([1, 2].includes(Fables.weekday(p.date)), `${p.id} keeps its Monday or Tuesday`));
   assert.ok(committed.unlimited.length >= 100);
 });
 
@@ -70,8 +71,8 @@ test('the right answer is first, second, third and last about equally often', ()
 
 test(`a template comes back in the daily track only after ${REPEAT_AFTER_WEEKS} weeks, no two puzzles are alike, and every concept appears`, () => {
   const lastWeek = new Map();
-  committed.daily.forEach((p, i) => {
-    const week = Math.floor((i + 2) / 7); // launch week lost its Monday and Tuesday
+  committed.daily.forEach((p) => {
+    const week = Math.floor((Fables.dayNumber(p.date) - Fables.dayNumber('2026-12-07')) / 7); // weeks from the launch week's Monday
     if (!p.capstone && lastWeek.has(p.template)) assert.ok(week - lastWeek.get(p.template) > REPEAT_AFTER_WEEKS, `${p.id}: ${p.template} repeats too soon`);
     lastWeek.set(p.template, week);
   });
