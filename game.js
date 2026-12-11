@@ -52,10 +52,14 @@
     let y = 8 + R;
     for (let i = 0; i < lanes; i++) { laneY.push(y); y += 2 * R + 14 + laneTags[i] * TAG; }
     const cols = Math.max(...g.nodes.map((n) => n.x)) + 1;
-    const width = cols * COL + 40;
+    // The drawing's frame takes in every tag: a long one under the first or last commit would
+    // otherwise run off the edge (issue #2: "origin/main" lost its "o").
+    const left = Math.min(0, ...taken.map((t) => t.lo - 2));
+    const right = Math.max(cols * COL + 40, ...taken.map((t) => t.hi + 2));
+    const width = right - left;
     const height = y - 6;
     const pos = new Map(g.nodes.map((n) => [n.id, [28 + n.x * COL, laneY[n.y]]]));
-    const root = svg('svg', { viewBox: `0 0 ${width} ${height}`, class: 'gf-svg', role: 'img', 'aria-label': label, style: `max-width:${width * 1.25}px` });
+    const root = svg('svg', { viewBox: `${left} 0 ${width} ${height}`, class: 'gf-svg', role: 'img', 'aria-label': label, style: `max-width:${width * 1.25}px` });
     for (const [p, c] of g.edges) {
       const [x1, y1] = pos.get(p);
       const [x2, y2] = pos.get(c);
