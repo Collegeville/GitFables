@@ -80,7 +80,8 @@
     const pictures = puzzle.pictures;
     area.append(
       el('figure', { class: 'gf-before' }, graph(puzzle.before, `The history now: ${puzzle.beforeText}`), el('figcaption', {}, 'The history now')),
-      puzzle.commands.length ? el('pre', { class: 'gf-commands', 'aria-label': 'Commands' }, puzzle.commands.map((c) => `$ ${c}`).join('\n')) : null,
+      // A puzzle with no commands adds nothing (append would print "null").
+      ...(puzzle.commands.length ? [el('pre', { class: 'gf-commands', 'aria-label': 'Commands' }, puzzle.commands.map((c) => `$ ${c}`).join('\n'))] : []),
       el('p', { class: 'gf-prompt' }, puzzle.prompt),
       el('ul', { class: pictures ? 'gf-options gf-pictures' : 'gf-options', 'aria-label': 'Four choices' }, puzzle.choices.map((text, i) => {
         const tried = play.answers.includes(i);
